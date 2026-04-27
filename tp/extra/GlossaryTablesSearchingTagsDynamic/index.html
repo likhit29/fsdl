@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Digital Glossary of HTML Tags</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Digital Glossary of HTML Formatting Tags</h1>
+        <p>Search HTML tags and their uses easily.</p>
+
+        <input 
+            type="text" 
+            id="searchInput" 
+            placeholder="Search tag name or description..."
+            onkeyup="searchTags()"
+        >
+
+        <table id="glossaryTable">
+            <thead>
+                <tr>
+                    <th>HTML Tag</th>
+                    <th>Tag Name</th>
+                    <th>Description</th>
+                    <th>Example</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>&lt;b&gt;</td>
+                    <td>Bold</td>
+                    <td>Makes text bold.</td>
+                    <td><b>Bold Text</b></td>
+                </tr>
+
+                <tr>
+                    <td>&lt;i&gt;</td>
+                    <td>Italic</td>
+                    <td>Makes text italic.</td>
+                    <td><i>Italic Text</i></td>
+                </tr>
+
+                <tr>
+                    <td>&lt;u&gt;</td>
+                    <td>Underline</td>
+                    <td>Underlines the text.</td>
+                    <td><u>Underlined Text</u></td>
+                </tr>
+
+                <tr>
+                    <td>&lt;mark&gt;</td>
+                    <td>Mark</td>
+                    <td>Highlights the text.</td>
+                    <td><mark>Highlighted Text</mark></td>
+                </tr>
+
+                <tr>
+                    <td>&lt;small&gt;</td>
+                    <td>Small</td>
+                    <td>Displays text in smaller size.</td>
+                    <td><small>Small Text</small></td>
+                </tr>
+
+                <tr>
+                    <td>&lt;strong&gt;</td>
+                    <td>Strong</td>
+                    <td>Shows important text in bold.</td>
+                    <td><strong>Important Text</strong></td>
+                </tr>
+
+                <tr>
+                    <td>&lt;em&gt;</td>
+                    <td>Emphasis</td>
+                    <td>Emphasizes text in italic style.</td>
+                    <td><em>Emphasized Text</em></td>
+                </tr>
+
+                <tr>
+                    <td>&lt;sub&gt;</td>
+                    <td>Subscript</td>
+                    <td>Displays text below the normal line.</td>
+                    <td>H<sub>2</sub>O</td>
+                </tr>
+
+                <tr>
+                    <td>&lt;sup&gt;</td>
+                    <td>Superscript</td>
+                    <td>Displays text above the normal line.</td>
+                    <td>X<sup>2</sup></td>
+                </tr>
+
+                <tr>
+                    <td>&lt;del&gt;</td>
+                    <td>Deleted</td>
+                    <td>Shows deleted text with a line through it.</td>
+                    <td><del>Deleted Text</del></td>
+                </tr>
+
+                <tr>
+                    <td>&lt;ins&gt;</td>
+                    <td>Inserted</td>
+                    <td>Shows inserted text with underline.</td>
+                    <td><ins>Inserted Text</ins></td>
+                </tr>
+
+                <tr>
+                    <td>&lt;code&gt;</td>
+                    <td>Code</td>
+                    <td>Displays computer code text.</td>
+                    <td><code>print("Hello")</code></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

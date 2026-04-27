@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Wanderlust Travels — Your gateway to extraordinary travel experiences. Explore handcrafted tour packages to the world's most stunning destinations.">
+  <title><%= title %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="/" class="nav-logo">
+        <i class="fas fa-globe-americas"></i>
+        <span>Wanderlust</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/" class="<%= page === 'home' ? 'active' : '' %>">Home</a></li>
+        <li><a href="/packages" class="<%= page === 'packages' ? 'active' : '' %>">Packages</a></li>
+        <li><a href="/about" class="<%= page === 'about' ? 'active' : '' %>">About</a></li>
+        <li><a href="/contact" class="<%= page === 'contact' ? 'active' : '' %>">Contact</a></li>
+      </ul>
+      <a href="/packages" class="nav-cta">Book Now</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>

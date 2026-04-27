@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Likhit Chaudhary — Full-Stack Developer & CSE Student</title>
+  <meta name="description" content="Portfolio of Likhit Chaudhary — B.Tech CSE student at PCCOE, Pune. Full-stack developer skilled in React, Node.js, Java, and cloud technologies." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons (CDN) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Animated Background Particles -->
+  <div class="bg-particles">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- ===== Navigation ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo"><span>&lt;</span>Likhit<span>/&gt;</span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== Hero Section ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <img src="images/hero-bg.png" alt="" />
+    </div>
+    <div class="section-container hero-content">
+      <div class="hero-text">
+        <p class="hero-greeting">👋 Hello, I'm</p>
+        <h1 class="hero-name">Likhit <span class="gradient-text">Chaudhary</span></h1>
+        <p class="hero-title">Full-Stack Developer &amp; CSE Student</p>
+        <p class="hero-desc">
+          Third-year B.Tech CSE student at PCCOE, Pune — building scalable full-stack applications
+          with React, Node.js, and cloud technologies. Passionate about DSA, Gen AI, and clean code.
+        </p>
+        <div class="hero-buttons">
+          <a href="#projects" class="btn-primary">
+            <i data-lucide="layers"></i> View Projects
+          </a>
+          <a href="#contact" class="btn-outline">
+            <i data-lucide="send"></i> Get in Touch
+          </a>
+        </div>
+        <div class="hero-social">
+          <a href="https://github.com/likhit29" target="_blank" class="social-icon" aria-label="GitHub"><i data-lucide="github"></i></a>
+          <a href="https://linkedin.com/in/likhitchaudhary" target="_blank" class="social-icon" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+          <a href="mailto:likhitchaudhary2005@gmail.com" class="social-icon" aria-label="Email"><i data-lucide="mail"></i></a>
+          <a href="tel:+917020321302" class="social-icon" aria-label="Phone"><i data-lucide="phone"></i></a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="hero-avatar-wrapper">
+          <img class="hero-avatar" src="images/profile.png" alt="Likhit Chaudhary" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== About Section ===== -->
+  <section class="about section-padding" id="about">
+    <div class="section-container">
+      <div class="about-grid">
+        <div class="about-image-wrapper reveal">
+          <div class="about-image-card">
+            <img src="images/profile.png" alt="About Likhit Chaudhary" />
+          </div>
+          <div class="about-floating-card">
+            <div class="stats-number">B.Tech</div>
+            <div class="stats-label">CSE — 2023–2027</div>
+          </div>
+        </div>
+        <div class="about-text reveal">
+          <span class="section-label">About Me</span>
+          <h2 class="section-title">Code, Create, <span class="gradient-text">Innovate</span></h2>
+          <p>
+            I'm a third-year B.Tech Computer Science & Engineering student at Pimpri Chinchwad College of Engineering (PCCOE), Pune.
+            I have a strong foundation in Object-Oriented Programming with C++ and Java, and I'm actively sharpening my DSA skills through competitive programming.
+          </p>
+          <p>
+            On the development side, I'm hands-on with frontend technologies like React.js, HTML, CSS, and JavaScript,
+            while continuously growing my backend expertise with Node.js, Express, SQL, and MongoDB.
+            My interests span full-stack development, cloud computing (AWS), microservices, Machine Learning, Data Science, and Generative AI.
+          </p>
+          <div class="about-stats">
+            <div class="stat-item">
+              <div class="stat-number">10+</div>
+              <div class="stat-label">Public Repos</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">7+</div>
+              <div class="stat-label">Projects Built</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">6+</div>
+              <div class="stat-label">Languages</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Skills Section ===== -->
+  <section class="skills section-padding" id="skills">
+    <div class="section-container">
+      <div style="text-align:center; margin-bottom: var(--space-xl);" class="reveal">
+        <span class="section-label" style="justify-content:center;">Skills & Tools</span>
+        <h2 class="section-title">Technologies I <span class="gradient-text">work with</span></h2>
+      </div>
+      <div class="skills-grid">
+        <!-- Languages & Core CS -->
+        <div class="skill-category reveal">
+          <div class="skill-icon">
+            <i data-lucide="code-2" style="color: var(--clr-accent-1);"></i>
+          </div>
+          <h3>Languages & Core CS</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Java</span>
+            <span class="skill-tag">C++</span>
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">OOP</span>
+            <span class="skill-tag">DSA</span>
+            <span class="skill-tag">OS</span>
+            <span class="skill-tag">CN & Security</span>
+          </div>
+        </div>
+        <!-- Frontend -->
+        <div class="skill-category reveal">
+          <div class="skill-icon">
+            <i data-lucide="monitor" style="color: var(--clr-accent-2);"></i>
+          </div>
+          <h3>Frontend Development</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">React.js</span>
+            <span class="skill-tag">TypeScript</span>
+            <span class="skill-tag">HTML5</span>
+            <span class="skill-tag">CSS3</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">Tailwind CSS</span>
+            <span class="skill-tag">Vite</span>
+          </div>
+        </div>
+        <!-- Backend & Cloud -->
+        <div class="skill-category reveal">
+          <div class="skill-icon">
+            <i data-lucide="server" style="color: var(--clr-accent-3);"></i>
+          </div>
+          <h3>Backend & Cloud</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Node.js</span>
+            <span class="skill-tag">Express</span>
+            <span class="skill-tag">MySQL</span>
+            <span class="skill-tag">MongoDB</span>
+            <span class="skill-tag">AWS</span>
+            <span class="skill-tag">PHP</span>
+          </div>
+        </div>
+        <!-- Data Science & AI -->
+        <div class="skill-category reveal">
+          <div class="skill-icon">
+            <i data-lucide="brain-circuit" style="color: #f59e0b;"></i>
+          </div>
+          <h3>Data Science & AI</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">NumPy</span>
+            <span class="skill-tag">Pandas</span>
+            <span class="skill-tag">Scikit-learn</span>
+            <span class="skill-tag">Machine Learning</span>
+            <span class="skill-tag">Gen AI</span>
+            <span class="skill-tag">Data Mining</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Projects Section ===== -->
+  <section class="projects section-padding" id="projects">
+    <div class="section-container">
+      <div style="text-align:center; margin-bottom: var(--space-xl);" class="reveal">
+        <span class="section-label" style="justify-content:center;">Portfolio</span>
+        <h2 class="section-title">Featured <span class="gradient-text">projects</span></h2>
+      </div>
+
+      <!-- Featured Project Cards (Top 3) -->
+      <div class="projects-grid">
+        <!-- Project 1: Student Dashboard -->
+        <div class="project-card reveal">
+          <div class="project-image">
+            <img src="images/project1.png" alt="Student-Profile Dashboard" />
+            <div class="project-overlay">
+              <a href="https://pccoe-dashboard.netlify.app/" target="_blank" class="project-link" aria-label="View live site">
+                <i data-lucide="external-link"></i>
+              </a>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-badge">⭐ Featured</div>
+            <h3>Student-Profile Dashboard</h3>
+            <p>Full-featured student dashboard centralizing academic & professional data. Includes Profile Overview, Subject Progress, Project Portfolio, Test Schedule, Teacher Feedback, and more.</p>
+            <div class="project-tech">
+              <span>React.js</span>
+              <span>TypeScript</span>
+              <span>Vite</span>
+              <span>Tailwind CSS</span>
+            </div>
+            <div class="project-links-row">
+              <a href="https://pccoe-dashboard.netlify.app/" target="_blank" class="project-action-link"><i data-lucide="globe"></i> Live Demo</a>
+              <a href="https://github.com/likhit29" target="_blank" class="project-action-link"><i data-lucide="github"></i> Code</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2: Hospital Management System -->
+        <div class="project-card reveal">
+          <div class="project-image">
+            <img src="images/project2.png" alt="Hospital Management System" />
+            <div class="project-overlay">
+              <a href="https://github.com/likhit29/Hospital_Management" target="_blank" class="project-link" aria-label="View on GitHub">
+                <i data-lucide="github"></i>
+              </a>
+            </div>
+          </div>
+          <div class="project-info">
+            <h3>Hospital Management System</h3>
+            <p>Web app for managing patient records, appointments, and medical history. Features CRUD operations with role-based access control for admin & staff roles.</p>
+            <div class="project-tech">
+              <span>PHP</span>
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>MySQL</span>
+            </div>
+            <div class="project-links-row">
+              <a href="https://github.com/likhit29/Hospital_Management" target="_blank" class="project-action-link"><i data-lucide="github"></i> Code</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3: CEP Hospital Finder -->
+        <div class="project-card reveal">
+          <div class="project-image">
+            <img src="images/project3.png" alt="Hospital Finder & Doctor Search" />
+            <div class="project-overlay">
+              <a href="https://github.com/likhit29/CEP" target="_blank" class="project-link" aria-label="View on GitHub">
+                <i data-lucide="github"></i>
+              </a>
+            </div>
+          </div>
+          <div class="project-info">
+            <h3>CEP — Hospital & Doctor Finder</h3>
+            <p>Multi-hospital web app featuring hospital search and doctor search across Dhanwantri Hospital, Gandhi Nursing Home, Lokmanya Hospital, Ojas Hospital & Sterling Hospital.</p>
+            <div class="project-tech">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+            </div>
+            <div class="project-links-row">
+              <a href="https://github.com/likhit29/CEP" target="_blank" class="project-action-link"><i data-lucide="github"></i> Code</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- More Projects (Compact Grid) -->
+      <div style="text-align:center; margin-top: var(--space-xl); margin-bottom: var(--space-lg);" class="reveal">
+        <h3 class="section-title" style="font-size: clamp(1.4rem, 3vw, 2rem);">More <span class="gradient-text">Projects</span></h3>
+      </div>
+      <div class="mini-projects-grid">
+        <a href="https://github.com/likhit29/Emergency-Management-System" target="_blank" class="mini-project-card reveal">
+          <div class="mini-project-icon">
+            <i data-lucide="siren" style="color: var(--clr-accent-1);"></i>
+          </div>
+          <h4>Emergency Management System</h4>
+          <p>Emergency room management system with Java backend and frontend interface for tracking cases.</p>
+          <div class="project-tech">
+            <span>Java</span>
+            <span>JavaScript</span>
+            <span>HTML/CSS</span>
+          </div>
+        </a>
+        <a href="https://github.com/likhit29/Library-Management" target="_blank" class="mini-project-card reveal">
+          <div class="mini-project-icon">
+            <i data-lucide="book-open" style="color: var(--clr-accent-2);"></i>
+          </div>
+          <h4>Library Management System</h4>
+          <p>Java-based system to manage library records, book checkouts, and inventory tracking.</p>
+          <div class="project-tech">
+            <span>Java</span>
+          </div>
+        </a>
+        <a href="https://github.com/likhit29/Infix-to-Postfix-and-Prefix-Converter" target="_blank" class="mini-project-card reveal">
+          <div class="mini-project-icon">
+            <i data-lucide="calculator" style="color: var(--clr-accent-3);"></i>
+          </div>
+          <h4>Infix ↔ Postfix & Prefix</h4>
+          <p>DSA utility tool for mathematical expression conversion between infix, postfix, and prefix forms.</p>
+          <div class="project-tech">
+            <span>JavaScript</span>
+          </div>
+        </a>
+        <a href="https://github.com/likhit29/DSA" target="_blank" class="mini-project-card reveal">
+          <div class="mini-project-icon">
+            <i data-lucide="binary" style="color: #f59e0b;"></i>
+          </div>
+          <h4>DSA Repository</h4>
+          <p>Active competitive programming practice repository with solutions in Java — continuously growing.</p>
+          <div class="project-tech">
+            <span>Java</span>
+            <span>DSA</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Education Section ===== -->
+  <section class="experience section-padding" id="education">
+    <div class="section-container">
+      <div style="text-align:center; margin-bottom: var(--space-xl);" class="reveal">
+        <span class="section-label" style="justify-content:center;">Education</span>
+        <h2 class="section-title">Academic <span class="gradient-text">journey</span></h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2023 — 2027</span>
+            <h3>B.Tech, Computer Science & Engineering</h3>
+            <h4>Pimpri Chinchwad College of Engineering (PCCOE), Pune</h4>
+            <p>Third-year CSE student with strong focus on full-stack development, data structures & algorithms, cloud computing, and emerging AI/ML technologies. Actively building projects and contributing to open source.</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2021 — 2023</span>
+            <h3>Higher Secondary Education (12th Grade)</h3>
+            <h4>Laxminarayan International Junior College</h4>
+            <p>Completed high school with a strong foundation in Science and Mathematics, which sparked interest in computer science and problem-solving.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GitHub Stats Section ===== -->
+  <section class="github-stats-section section-padding" id="github">
+    <div class="section-container">
+      <div style="text-align:center; margin-bottom: var(--space-xl);" class="reveal">
+        <span class="section-label" style="justify-content:center;">Open Source</span>
+        <h2 class="section-title">GitHub <span class="gradient-text">Activity</span></h2>
+      </div>
+      <div class="github-cards reveal">
+        <div class="github-stat-card">
+          <i data-lucide="folder-git-2" style="color: var(--clr-accent-1); width:32px; height:32px;"></i>
+          <div class="github-stat-number">10+</div>
+          <div class="github-stat-label">Public Repos</div>
+        </div>
+        <div class="github-stat-card">
+          <i data-lucide="git-branch" style="color: var(--clr-accent-2); width:32px; height:32px;"></i>
+          <div class="github-stat-number">6</div>
+          <div class="github-stat-label">Pinned Repos</div>
+        </div>
+        <div class="github-stat-card">
+          <i data-lucide="code-2" style="color: var(--clr-accent-3); width:32px; height:32px;"></i>
+          <div class="github-stat-number">5+</div>
+          <div class="github-stat-label">Languages</div>
+        </div>
+        <div class="github-stat-card">
+          <i data-lucide="trophy" style="color: #f59e0b; width:32px; height:32px;"></i>
+          <div class="github-stat-number">Active</div>
+          <div class="github-stat-label">CP Practice</div>
+        </div>
+      </div>
+      <div class="github-languages reveal">
+        <span class="github-lang-tag lang-java">Java</span>
+        <span class="github-lang-tag lang-js">JavaScript</span>
+        <span class="github-lang-tag lang-php">PHP</span>
+        <span class="github-lang-tag lang-css">CSS</span>
+        <span class="github-lang-tag lang-html">HTML</span>
+        <span class="github-lang-tag lang-python">Python</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Contact Section ===== -->
+  <section class="contact section-padding" id="contact">
+    <div class="section-container">
+      <div style="text-align:center; margin-bottom: var(--space-xl);" class="reveal">
+        <span class="section-label" style="justify-content:center;">Contact</span>
+        <h2 class="section-title">Let's <span class="gradient-text">connect</span></h2>
+      </div>
+      <div class="contact-wrapper">
+        <div class="contact-info reveal">
+          <h3>Got a project in mind?</h3>
+          <p>I'm always open to discussing new projects, collaboration opportunities, internships, or just a friendly chat about tech!</p>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon">
+              <i data-lucide="mail" style="color: var(--clr-accent-1);"></i>
+            </div>
+            <div class="contact-detail-text">
+              <span>Email</span>
+              <a href="mailto:likhitchaudhary2005@gmail.com">likhitchaudhary2005@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon">
+              <i data-lucide="phone" style="color: var(--clr-accent-2);"></i>
+            </div>
+            <div class="contact-detail-text">
+              <span>Phone</span>
+              <a href="tel:+917020321302">+91 7020321302</a>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon">
+              <i data-lucide="map-pin" style="color: var(--clr-accent-3);"></i>
+            </div>
+            <div class="contact-detail-text">
+              <span>Location</span>
+              <p>PCET Boys Hostel, Akurdi, Pune</p>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon">
+              <i data-lucide="linkedin" style="color: #0a66c2;"></i>
+            </div>
+            <div class="contact-detail-text">
+              <span>LinkedIn</span>
+              <a href="https://linkedin.com/in/likhitchaudhary" target="_blank">linkedin.com/in/likhitchaudhary</a>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon">
+              <i data-lucide="github" style="color: var(--clr-text-primary);"></i>
+            </div>
+            <div class="contact-detail-text">
+              <span>GitHub</span>
+              <a href="https://github.com/likhit29" target="_blank">github.com/likhit29</a>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form reveal" id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" placeholder="John Doe" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Your Email</label>
+              <input type="email" id="email" name="email" placeholder="john@example.com" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" placeholder="Project collaboration / Internship" />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell me about your idea or opportunity..." required></textarea>
+          </div>
+          <button type="submit" class="btn-submit">
+            <i data-lucide="send" style="display:inline; width:18px; height:18px;"></i>
+            Send Message
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="section-container footer-inner">
+      <p class="footer-text">© 2026 Likhit Chaudhary. Built with ❤️ and ☕</p>
+      <div class="footer-links">
+        <a href="https://github.com/likhit29" target="_blank">GitHub</a>
+        <a href="https://linkedin.com/in/likhitchaudhary" target="_blank">LinkedIn</a>
+        <a href="#hero">Back to Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== Scripts ===== -->
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Mobile nav toggle
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    navToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    // Close mobile nav on link click
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+      });
+    });
+
+    // Navbar background on scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.style.background = 'rgba(10, 14, 26, 0.95)';
+        navbar.style.boxShadow = '0 4px 30px rgba(0,0,0,0.3)';
+      } else {
+        navbar.style.background = 'rgba(10, 14, 26, 0.75)';
+        navbar.style.boxShadow = 'none';
+      }
+    });
+
+    // Scroll reveal animation
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealOnScroll = () => {
+      revealElements.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 80) {
+          el.classList.add('revealed');
+        }
+      });
+    };
+    window.addEventListener('scroll', revealOnScroll);
+    revealOnScroll();
+
+    // Contact form handler
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const btn = e.target.querySelector('.btn-submit');
+      btn.textContent = '✓ Message Sent!';
+      btn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+      setTimeout(() => {
+        btn.innerHTML = '<i data-lucide="send" style="display:inline; width:18px; height:18px;"></i> Send Message';
+        btn.style.background = '';
+        e.target.reset();
+        lucide.createIcons();
+      }, 3000);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h3>Products</h3>
+
+Phone ₹100 <button onclick="p++ ; show()">Buy</button><br>
+Laptop ₹500 <button onclick="l++ ; show()">Buy</button><br>
+
+<h3>Cart</h3>
+<div id="cart"></div>
+<p>Total: ₹<span id="total">0</span></p>
+
+<script>
+let p = 0, l = 0;
+
+function show() {
+    let out = "";
+    let total = 0;
+
+    if (p > 0) {
+        out += "Phone x " + p;
+        out += " <button onclick='p--; show()'>-</button>";
+        out += " <button onclick='p++; show()'>+</button><br>";
+        total += p * 100;
+    }
+
+    if (l > 0) {
+        out += "Laptop x " + l;
+        out += " <button onclick='l--; show()'>-</button>";
+        out += " <button onclick='l++; show()'>+</button><br>";
+        total += l * 500;
+    }
+
+    document.getElementById("cart").innerHTML = out;
+    document.getElementById("total").innerText = total;
+}
+</script>
+
+</body>
+</html>

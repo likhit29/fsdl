@@ -1,0 +1,202 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap');
+
+:root {
+  /* Coca-Cola Brand Colors */
+  --cc-red: #dc2626;  /* Tailwind red-600 */
+  --cc-red-hover: #b91c1c; /* Tailwind red-700 */
+  --cc-red-bg: #fef2f2; /* Tailwind red-50 */
+  --cc-red-border: #fee2e2; /* Tailwind red-100 */
+
+  /* Stitch Zinc Palette */
+  --surface: #ffffff;
+  --surface-main: #f4f4f5; /* zinc-100 */
+  --surface-hover: #fafafa; /* zinc-50 */
+  --border-zinc: #e4e4e7; /* zinc-200 */
+  --border-ghost: #f4f4f5; /* zinc-100 for faint tables */
+
+  /* Texts */
+  --text-main: #18181b; /* zinc-900 */
+  --text-muted: #71717a; /* zinc-500 */
+  --text-light: #a1a1aa; /* zinc-400 */
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --shadow-glow: 0 10px 15px -3px rgba(220, 38, 38, 0.2); /* shadow-red-600/20 */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background-color: var(--surface-main);
+  color: var(--text-main);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Base Layout Objects */
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  padding-top: 80px; /* Offset for sticky header */
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Components Base */
+.glass-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-zinc);
+  box-shadow: var(--shadow-sm);
+  border-radius: 8px; /* Tailwind rounded-lg */
+  position: relative;
+  overflow: hidden;
+}
+
+/* Specific Panel without hover lift (for pure layout containers) */
+.glass-panel-static {
+  background: var(--surface);
+  border: 1px solid var(--border-zinc);
+  border-radius: 8px;
+}
+
+.glass-nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 80px;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  /* Ghost Border Separator */
+  border-bottom: 1px solid var(--border-ghost);
+  display: flex;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+/* Typography Hierarchy */
+h1, h2, h3, h4 {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 800; /* Black */
+  font-style: italic;
+  letter-spacing: -0.05em; /* tracking-tight */
+  color: var(--text-main);
+}
+
+h1 { font-size: 3rem; line-height: 1; }
+h2 { font-size: 2.25rem; }
+h3 { font-size: 1.5rem; }
+p { color: var(--text-muted); font-size: 0.875rem; font-style: normal; font-weight: 400; font-family: 'Inter', sans-serif; }
+
+.font-label {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em; /* tracking-widest */
+  font-size: 0.75rem; /* text-xs */
+  color: var(--text-light); /* zinc-400 */
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 1.6rem;
+  font-weight: 600;
+  border-radius: 8px; /* Standardize on 8px */
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  border: none;
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+}
+
+.btn-primary {
+  background: var(--cc-red);
+  color: white;
+  box-shadow: var(--shadow-glow);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--cc-red-hover);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active { transform: translateY(0); }
+
+.btn-primary:disabled {
+  background: var(--border-zinc);
+  color: var(--text-muted);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.btn-outline {
+  background: var(--surface);
+  color: var(--text-muted);
+  border: 1px solid var(--border-zinc);
+}
+
+.btn-outline:hover {
+  background: var(--surface-hover);
+  color: var(--text-main);
+}
+
+/* Forms & Inputs */
+.input-field {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-ghost);
+  background-color: var(--surface-highest);
+  color: var(--text-main);
+  font-size: 0.875rem;
+  transition: all 0.2s ease;
+  font-family: 'Inter', sans-serif;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: rgba(230,0,0,0.4);
+  box-shadow: 0 0 0 4px var(--cc-surface);
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: var(--text-main);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }

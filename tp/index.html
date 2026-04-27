@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My App</title>
+    <style>
+        /* This resets default browser margins */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+        
+        /* The main container uses Flexbox to center everything */
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* Centers horizontally */
+            padding: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        /* A standard card layout for forms, profiles, or tools */
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        /* Make inputs and buttons look decent */
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+            border: none;
+        }
+        button:hover { background-color: #0056b3; }
+        
+        /* A utility class for the Dark Mode Toggle problem */
+        .dark-mode { background-color: #222; color: #fff; }
+        .dark-mode .card { background: #333; color: #fff; border: 1px solid #555; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>App Title</h2>
+        <input type="text" id="userInput" placeholder="Type something...">
+        <button id="actionBtn">Submit</button>
+        <div id="displayArea" style="margin-top: 15px;"></div>
+    </div>
+
+</body>
+</html>
+
+

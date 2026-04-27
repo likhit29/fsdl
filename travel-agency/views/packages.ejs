@@ -1,0 +1,98 @@
+<%- include('partials/header') %>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="page-hero-bg" style="background-image: url('https://images.unsplash.com/photo-1488085061387-422e29b40080?w=1600&q=80')"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <h1>Tour <span class="gradient-text">Packages</span></h1>
+      <p>Explore our curated collection of unforgettable travel experiences</p>
+      <div class="breadcrumb">
+        <a href="/">Home</a> <i class="fas fa-chevron-right"></i> <span>Packages</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filters -->
+  <section class="section packages-section">
+    <div class="container">
+      <div class="filters-bar">
+        <div class="filter-group">
+          <label>Category</label>
+          <div class="filter-pills" id="categoryFilters">
+            <a href="/packages?category=all&sort=<%= currentSort %>" class="filter-pill <%= currentCategory === 'all' ? 'active' : '' %>">All</a>
+            <a href="/packages?category=beach&sort=<%= currentSort %>" class="filter-pill <%= currentCategory === 'beach' ? 'active' : '' %>"><i class="fas fa-umbrella-beach"></i> Beach</a>
+            <a href="/packages?category=adventure&sort=<%= currentSort %>" class="filter-pill <%= currentCategory === 'adventure' ? 'active' : '' %>"><i class="fas fa-mountain"></i> Adventure</a>
+            <a href="/packages?category=cultural&sort=<%= currentSort %>" class="filter-pill <%= currentCategory === 'cultural' ? 'active' : '' %>"><i class="fas fa-landmark"></i> Cultural</a>
+            <a href="/packages?category=luxury&sort=<%= currentSort %>" class="filter-pill <%= currentCategory === 'luxury' ? 'active' : '' %>"><i class="fas fa-gem"></i> Luxury</a>
+            <a href="/packages?category=wildlife&sort=<%= currentSort %>" class="filter-pill <%= currentCategory === 'wildlife' ? 'active' : '' %>"><i class="fas fa-paw"></i> Wildlife</a>
+            <a href="/packages?category=honeymoon&sort=<%= currentSort %>" class="filter-pill <%= currentCategory === 'honeymoon' ? 'active' : '' %>"><i class="fas fa-heart"></i> Honeymoon</a>
+          </div>
+        </div>
+        <div class="filter-right">
+          <form class="search-form" action="/packages" method="get">
+            <input type="hidden" name="category" value="<%= currentCategory %>">
+            <input type="text" name="search" placeholder="Search destinations..." value="<%= searchQuery %>" class="search-input">
+            <button type="submit" class="search-btn"><i class="fas fa-search"></i></button>
+          </form>
+          <select class="sort-select" id="sortSelect" onchange="location.href='/packages?category=<%= currentCategory %>&sort=' + this.value">
+            <option value="featured" <%= currentSort === 'featured' ? 'selected' : '' %>>Featured</option>
+            <option value="price-low" <%= currentSort === 'price-low' ? 'selected' : '' %>>Price: Low to High</option>
+            <option value="price-high" <%= currentSort === 'price-high' ? 'selected' : '' %>>Price: High to Low</option>
+            <option value="rating" <%= currentSort === 'rating' ? 'selected' : '' %>>Top Rated</option>
+          </select>
+        </div>
+      </div>
+
+      <% if (packages.length === 0) { %>
+        <div class="empty-state">
+          <i class="fas fa-search"></i>
+          <h3>No packages found</h3>
+          <p>Try adjusting your filters or search terms</p>
+          <a href="/packages" class="btn btn-primary">View All Packages</a>
+        </div>
+      <% } else { %>
+        <p class="results-count"><%= packages.length %> package<%= packages.length !== 1 ? 's' : '' %> found</p>
+        <div class="packages-grid">
+          <% packages.forEach(pkg => { %>
+            <div class="package-card" data-category="<%= pkg.category %>">
+              <div class="package-image">
+                <img src="<%= pkg.image %>" alt="<%= pkg.name %>" loading="lazy">
+                <div class="package-badge"><%= pkg.category.charAt(0).toUpperCase() + pkg.category.slice(1) %></div>
+                <% if (pkg.originalPrice) { %>
+                  <div class="package-discount"><%= Math.round((1 - pkg.price / pkg.originalPrice) * 100) %>% OFF</div>
+                <% } %>
+                <div class="package-overlay">
+                  <a href="/packages/<%= pkg._id %>" class="btn btn-primary">View Details</a>
+                </div>
+              </div>
+              <div class="package-content">
+                <div class="package-meta">
+                  <span><i class="fas fa-map-marker-alt"></i> <%= pkg.destination %>, <%= pkg.country %></span>
+                  <span class="package-rating"><i class="fas fa-star"></i> <%= pkg.rating %> <small>(<%= pkg.reviews %>)</small></span>
+                </div>
+                <h3><a href="/packages/<%= pkg._id %>"><%= pkg.name %></a></h3>
+                <p><%= pkg.shortDescription %></p>
+                <div class="package-tags">
+                  <span><i class="fas fa-users"></i> Max <%= pkg.maxGroupSize %></span>
+                  <span><i class="fas fa-signal"></i> <%= pkg.difficulty.charAt(0).toUpperCase() + pkg.difficulty.slice(1) %></span>
+                </div>
+                <div class="package-footer">
+                  <div class="package-price">
+                    <% if (pkg.originalPrice) { %>
+                      <span class="price-old">₹<%= pkg.originalPrice.toLocaleString('en-IN') %></span>
+                    <% } %>
+                    <span class="price-current">₹<%= pkg.price.toLocaleString('en-IN') %></span>
+                    <small>/person</small>
+                  </div>
+                  <span class="package-duration"><i class="fas fa-clock"></i> <%= pkg.duration %></span>
+                </div>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+      <% } %>
+    </div>
+  </section>
+
+<%- include('partials/footer') %>

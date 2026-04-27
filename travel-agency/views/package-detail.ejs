@@ -1,0 +1,189 @@
+<%- include('partials/header') %>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="page-hero-bg" style="background-image: url('<%= pkg.image %>')"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <h1><%= pkg.name %></h1>
+      <p><i class="fas fa-map-marker-alt"></i> <%= pkg.destination %>, <%= pkg.country %></p>
+      <div class="breadcrumb">
+        <a href="/">Home</a> <i class="fas fa-chevron-right"></i> 
+        <a href="/packages">Packages</a> <i class="fas fa-chevron-right"></i> 
+        <span><%= pkg.name %></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Package Detail -->
+  <section class="section detail-section">
+    <div class="container">
+      <div class="detail-grid">
+        <!-- Left Column -->
+        <div class="detail-main">
+          <div class="detail-hero-image">
+            <img src="<%= pkg.image %>" alt="<%= pkg.name %>">
+            <div class="detail-badge"><%= pkg.category.charAt(0).toUpperCase() + pkg.category.slice(1) %></div>
+          </div>
+
+          <div class="detail-info-bar">
+            <div class="info-item">
+              <i class="fas fa-clock"></i>
+              <div><small>Duration</small><strong><%= pkg.duration %></strong></div>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-users"></i>
+              <div><small>Group Size</small><strong>Max <%= pkg.maxGroupSize %></strong></div>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-signal"></i>
+              <div><small>Difficulty</small><strong><%= pkg.difficulty.charAt(0).toUpperCase() + pkg.difficulty.slice(1) %></strong></div>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-star"></i>
+              <div><small>Rating</small><strong><%= pkg.rating %> (<%= pkg.reviews %> reviews)</strong></div>
+            </div>
+          </div>
+
+          <div class="detail-card">
+            <h2>About This Trip</h2>
+            <p><%= pkg.description %></p>
+          </div>
+
+          <div class="detail-card">
+            <h2>Trip Highlights</h2>
+            <div class="highlights-grid">
+              <% pkg.highlights.forEach(h => { %>
+                <div class="highlight-item">
+                  <i class="fas fa-check-circle"></i>
+                  <span><%= h %></span>
+                </div>
+              <% }) %>
+            </div>
+          </div>
+
+          <div class="detail-card">
+            <h2>What's Included</h2>
+            <div class="included-grid">
+              <% pkg.included.forEach(item => { %>
+                <div class="included-item">
+                  <i class="fas fa-gift"></i>
+                  <span><%= item %></span>
+                </div>
+              <% }) %>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column (Booking Sidebar) -->
+        <div class="detail-sidebar">
+          <div class="booking-card">
+            <div class="booking-price">
+              <% if (pkg.originalPrice) { %>
+                <span class="price-old">₹<%= pkg.originalPrice.toLocaleString('en-IN') %></span>
+                <span class="price-save">Save <%= Math.round((1 - pkg.price / pkg.originalPrice) * 100) %>%</span>
+              <% } %>
+              <div class="price-main">
+                <span class="price-current">₹<%= pkg.price.toLocaleString('en-IN') %></span>
+                <small>/person</small>
+              </div>
+            </div>
+            <form id="bookingForm" class="booking-form">
+              <input type="hidden" name="packageId" value="<%= pkg._id %>">
+              <input type="hidden" name="packageName" value="<%= pkg.name %>">
+              <input type="hidden" name="totalPrice" value="<%= pkg.price %>">
+              
+              <div class="form-group">
+                <label><i class="fas fa-user"></i> Full Name</label>
+                <input type="text" name="fullName" required placeholder="Your full name">
+              </div>
+              <div class="form-group">
+                <label><i class="fas fa-envelope"></i> Email</label>
+                <input type="email" name="email" required placeholder="your@email.com">
+              </div>
+              <div class="form-group">
+                <label><i class="fas fa-phone"></i> Phone</label>
+                <input type="tel" name="phone" required placeholder="+91 XXXXX XXXXX">
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label><i class="fas fa-users"></i> Travelers</label>
+                  <input type="number" name="travelers" min="1" max="<%= pkg.maxGroupSize %>" value="1" required id="travelersInput">
+                </div>
+                <div class="form-group">
+                  <label><i class="fas fa-calendar"></i> Travel Date</label>
+                  <input type="date" name="travelDate" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label><i class="fas fa-comment"></i> Special Requests</label>
+                <textarea name="specialRequests" rows="3" placeholder="Any special requirements?"></textarea>
+              </div>
+              <div class="booking-total">
+                <span>Total:</span>
+                <span id="totalDisplay">₹<%= pkg.price.toLocaleString('en-IN') %></span>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">
+                <i class="fas fa-check-circle"></i> Book Now
+              </button>
+              <p class="booking-note"><i class="fas fa-shield-alt"></i> Free cancellation up to 7 days before travel</p>
+            </form>
+          </div>
+
+          <div class="help-card">
+            <h4><i class="fas fa-headset"></i> Need Help?</h4>
+            <p>Our travel experts are here to assist you</p>
+            <a href="tel:+919876543210" class="btn btn-outline btn-block"><i class="fas fa-phone"></i> +91 98765 43210</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Related Packages -->
+      <% if (relatedPackages.length > 0) { %>
+        <div class="related-section">
+          <h2>You May Also Like</h2>
+          <div class="packages-grid packages-grid-3">
+            <% relatedPackages.forEach(rp => { %>
+              <div class="package-card">
+                <div class="package-image">
+                  <img src="<%= rp.image %>" alt="<%= rp.name %>" loading="lazy">
+                  <div class="package-badge"><%= rp.category.charAt(0).toUpperCase() + rp.category.slice(1) %></div>
+                  <div class="package-overlay">
+                    <a href="/packages/<%= rp._id %>" class="btn btn-primary">View Details</a>
+                  </div>
+                </div>
+                <div class="package-content">
+                  <div class="package-meta">
+                    <span><i class="fas fa-map-marker-alt"></i> <%= rp.destination %></span>
+                    <span class="package-rating"><i class="fas fa-star"></i> <%= rp.rating %></span>
+                  </div>
+                  <h3><a href="/packages/<%= rp._id %>"><%= rp.name %></a></h3>
+                  <div class="package-footer">
+                    <span class="price-current">₹<%= rp.price.toLocaleString('en-IN') %></span>
+                    <span class="package-duration"><i class="fas fa-clock"></i> <%= rp.duration %></span>
+                  </div>
+                </div>
+              </div>
+            <% }) %>
+          </div>
+        </div>
+      <% } %>
+    </div>
+  </section>
+
+  <script>
+    // Dynamic pricing
+    const pricePerPerson = <%= pkg.price %>;
+    const travelersInput = document.getElementById('travelersInput');
+    const totalDisplay = document.getElementById('totalDisplay');
+    const totalPriceInput = document.querySelector('input[name="totalPrice"]');
+
+    travelersInput.addEventListener('input', () => {
+      const travelers = parseInt(travelersInput.value) || 1;
+      const total = pricePerPerson * travelers;
+      totalDisplay.textContent = '₹' + total.toLocaleString('en-IN');
+      totalPriceInput.value = total;
+    });
+  </script>
+
+<%- include('partials/footer') %>

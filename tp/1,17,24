@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<input type="text" id="search" onkeyup="filter()" placeholder="Search">
+
+<table border="1" id="table">
+<tr><th>Tag</th><th>Use</th></tr>
+<tr><td>&lt;b&gt;</td><td>Bold</td></tr>
+<tr><td>&lt;i&gt;</td><td>Italic</td></tr>
+<tr><td>&lt;u&gt;</td><td>Underline</td></tr>
+</table>
+
+<script>
+function filter() {
+    let input = document.getElementById("search").value.toLowerCase();
+    let rows = document.getElementById("table").getElementsByTagName("tr");
+
+    for (let i = 1; i < rows.length; i++) {
+        let text = rows[i].innerText.toLowerCase();
+        if (text.includes(input)) {
+            rows[i].style.display = "";
+        } else {
+            rows[i].style.display = "none";
+        }
+    }
+}
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html>
+<body>
+
+<button onclick="show('all')">All</button>
+<button onclick="show('mobile')">Mobile</button>
+<button onclick="show('laptop')">Laptop</button>
+
+<div class="item mobile">Phone</div>
+<div class="item laptop">Laptop</div>
+
+<script>
+function show(type) {
+    let items = document.getElementsByClassName("item");
+
+    for (let i = 0; i < items.length; i++) {
+        if (type === "all" || items[i].classList.contains(type))
+            items[i].style.display = "block";
+        else
+            items[i].style.display = "none";
+    }
+}
+</script>
+
+</body>
+</html>
+
+
+
+
+
+<!DOCTYPE html>
+<html>
+<body>
+
+<button onclick="show('all')">All</button>
+<button onclick="show('nature')">Nature</button>
+<button onclick="show('city')">City</button>
+
+<img src="https://via.placeholder.com/100" class="img nature">
+<img src="https://via.placeholder.com/100" class="img city">
+<img src="https://via.placeholder.com/100" class="img nature">
+
+<script>
+function show(type) {
+    let imgs = document.getElementsByClassName("img");
+
+    for (let i = 0; i < imgs.length; i++) {
+        if (type === "all" || imgs[i].classList.contains(type))
+            imgs[i].style.display = "inline";
+        else
+            imgs[i].style.display = "none";
+    }
+}
+</script>
+
+</body>
+</html>

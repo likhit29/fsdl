@@ -1,0 +1,818 @@
+
+
+A PRELIMINARY MINI PROJECT REPORT ON
+“Title of the Project (Font: 14)”
+
+
+SUBMITTED TOWARDS THE PARTIAL FULFILLMENT OF THE REQUIREMENTS OF
+BACHELOR OF TECHNOLOGY (Third Year B. Tech.)
+Academic Year: 2025-26
+
+
+By:
+<Name of students in group with PRN.>
+
+	           Adhyayan Goyal – 123B1B072
+	             Aditya Ahuja – 123B1B074
+
+
+
+
+Under The Guidance of
+<Prof.Shailesh B. Galande>
+
+
+
+
+DEPARTMENT OF COMPUTER ENGINEERING, PIMPRI CHINCHWAD COLLEGE OF ENGINEERING SECTOR 26, NIGDI, PRADHIKARAN
+
+
+
+
+
+PIMPRI CHINCHWAD COLLEGE OF ENGINEERING
+DEPARTMENT OF COMPUTER ENGINEERING,
+
+CERTIFICATE
+This is to certify that, the mini project entitled
+“Hotel And Lawn Booking Management”
+is successfully carried out as a mini project for Full Stack Development Laboratory and successfully submitted by following students of “PCET's Pimpri Chinchwad College of Engineering, Nigdi, Pune-44”.
+
+
+
+Under the guidance of  Prof. Shailesh B. Galande
+In the partial fulfillment of the requirements for the Third Year B. Tech. (Computer Engineering)
+
+<Name of students in group with, PRN.>
+
+
+
+
+
+Prof.________________ 
+Project Guide
+
+
+
+
+Abstract
+The hospitality and event management industry constitutes a massive, continuously growing sector within the global economy. As societal digitization has rapidly accelerated across numerous inter-disciplinary fields, independent hospitality venues—such as luxury boutique hotels that feature expansive, high-value event lawns for weddings and corporate gatherings—often struggle significantly with maintaining operational efficiency. This inefficiency is primarily due to a systemic, prolonged reliance on outdated, centralized manual booking systems. These traditional paper-based or rudimentary static spreadsheet methods invariably lead to frequent double-bookings, extremely poor customer communication channels, a profound lack of centralized managerial oversight, and ultimately, an unsatisfactory customer experience that damages the venue's reputation and profitability. The project proposed and implemented herein, the "Smart Hotel and Event Lawn Booking Management System," offers a comprehensive, modern, cloud-native web application designed specifically to solve these fundamental operational issues through software automation.
+
+
+
+
+
+
+1. Introduction
+1.1 Problem Statement
+The hospitality and event management industry, particularly independent hotels and venues offering event lawns or banquet halls, faces significant operational challenges due to the lack of a centralized and automated booking system. Most small and mid-scale establishments still rely on traditional methods such as handwritten registers, Excel sheets, or informal communication channels like phone calls and messaging applications.
+These outdated practices lead to several major issues. One of the most critical problems is double booking, where the same room or event lawn is accidentally allocated to multiple customers for overlapping dates. This not only results in financial losses but also damages the reputation of the business. Additionally, manual record-keeping systems lack real-time synchronization, making it difficult for administrators to track availability efficiently.
+Another key problem is inefficient communication. Customers must often wait for manual confirmation from the hotel staff, which introduces delays and reduces customer satisfaction. Furthermore, there is no centralized dashboard to analyze booking trends, monitor occupancy rates, or manage pending requests effectively.
+Thus, the absence of an integrated digital solution creates inefficiencies, increases human error, and limits scalability. This project aims to address these challenges by providing a fully automated, centralized, and real-time booking management system.
+1.2 Project Idea
+The proposed system, titled "Smart Hotel and Event Lawn Booking Management System", is designed as a full-stack web application that digitizes and automates the entire booking process.
+The core idea revolves around creating a dual-portal architecture:
+Customer Portal (Public Interface)
+This interface allows users to: 
+Register and log in securely 
+Browse available rooms and event lawns 
+Check availability based on selected dates 
+Submit booking requests 
+Admin Portal (Restricted Dashboard)
+This interface allows administrators to: 
+View all booking requests in real-time 
+Filter bookings based on status or dates 
+Approve or reject requests 
+Manage system data efficiently 
+The system ensures that once a booking is processed, the customer is notified instantly via SMS, eliminating communication delays.
+1.3 Motivation:
+The motivation behind this project stems from observing real-world inefficiencies in local hotel and event management systems. Many small businesses struggle to adopt expensive enterprise-level solutions, which results in dependence on manual methods.
+From a technological perspective, this project provides an opportunity to implement and understand modern web development practices using the MERN stack. It enables the application of concepts such as RESTful APIs, database design, authentication, and asynchronous communication.
+Additionally, the project aims to bridge the gap between theoretical knowledge and practical implementation by solving a real-world problem using scalable and modern technologies.
+1.4 Scope of the Project
+The scope of the Smart Hotel and Event Lawn Booking Management System defines the boundaries, capabilities, and potential extensions of the system. It can be divided into two major parts: current scope and future scope.
+1.4.1 Current Scope
+The current implementation of the system focuses on solving the core operational challenges faced by hotels and event venues through automation and digitization.
+1. Centralized Booking Management
+The system provides a unified platform where all booking-related activities are managed in a centralized database. This eliminates the need for maintaining multiple records across different mediums such as paper logs, spreadsheets, or messaging applications. All booking requests are stored in MongoDB, ensuring consistency and easy retrieval.
+2. User Registration and Authentication
+The system allows users to create accounts and log in securely. Authentication is handled using JSON Web Tokens (JWT), ensuring that only authorized users can access protected functionalities. Passwords are encrypted using Bcrypt, enhancing system security.
+3. Online Booking System
+Customers can:
+Select room types or event lawns 
+Choose booking dates 
+Submit booking requests 
+The system validates input data (such as date constraints) before sending it to the backend, reducing the chances of invalid or conflicting bookings.
+4. Admin Dashboard for Booking Control
+A dedicated admin panel allows hotel management to:
+View all booking requests 
+Filter bookings based on date, status, or user 
+Approve or reject requests 
+This ensures better control and prevents booking conflicts.
+5. Real-Time Status Updates
+Each booking has a status (Pending, Confirmed, Rejected). Admin actions update this status in real time, ensuring transparency and accurate tracking.
+6. Scalable Web-Based Architecture
+The application is built using the MERN stack, making it scalable and capable of handling multiple users simultaneously. The client-server architecture ensures separation of concerns and efficient processing.
+
+
+
+1.5 Motivation
+The literature survey involves analyzing existing systems, technologies, and research related to hotel booking and management systems. This helps identify gaps and justify the need for the proposed system.
+1.5.1 Existing Systems
+1. Traditional Manual Systems
+Many small hotels and event venues still rely on:
+Paper-based registers 
+Excel spreadsheets 
+Phone calls and messaging 
+Limitations:
+High chances of human error 
+No real-time updates 
+Difficult to manage large data 
+No automation
+2. Online Aggregator Platforms
+Platforms like:
+MakeMyTrip 
+OYO 
+Booking.com 
+provide online booking services.
+Advantages:
+Easy booking process 
+Wide reach 
+Real-time availability 
+Limitations:
+High commission charges (15–25%) 
+Limited customization 
+Focus mainly on rooms, not event lawns 
+Lack of control for hotel owners
+
+3. Existing Hotel Management Systems (HMS)
+Some commercial hotel management software solutions offer advanced features.
+Advantages:
+Automated booking and billing 
+Inventory management 
+Reporting tools 
+Limitations:
+Expensive for small businesses 
+Complex to use 
+Not tailored for combined room + event lawn booking 
+1.5.2 Research Observations
+Based on analysis of existing systems, the following observations were made:
+There is a lack of affordable, customizable solutions for small and medium hotels. 
+Most systems do not support hybrid booking models (rooms + event lawns). 
+Communication between customers and admins is often inefficient. 
+Existing systems either lack flexibility or are too complex to implement. 
+1.5.3 Need for Proposed System
+The proposed system addresses the limitations of existing solutions by:
+Providing a customized platform for both rooms and event lawns 
+Eliminating dependency on third-party aggregators 
+Offering real-time booking management 
+Enabling direct communication via SMS notifications 
+Ensuring data security and integrity
+
+
+
+
+
+
+
+
+
+
+1.5.4 Comparative Analysis
+
+Table 1.5.4.1 Comparative Analysis
+
+The comparative analysis presented above highlights the differences between traditional manual systems, existing aggregator platforms, and the proposed Smart Hotel and Event Lawn Booking Management System.
+In traditional manual systems, the entire booking process is handled manually through registers or spreadsheets. This approach is simple and low-cost but suffers from major drawbacks such as lack of automation, high chances of human error, and difficulty in managing large volumes of data. Since there is no digital tracking, maintaining consistency and avoiding booking conflicts becomes extremely challenging.
+Aggregator platforms, on the other hand, provide an online booking experience with better automation and user convenience. Customers can easily check availability and make bookings through these platforms. However, these systems come with significant limitations. They charge high commission fees, reducing the profit margins of hotel owners. Additionally, they offer limited customization and do not effectively support specialized requirements such as event lawn bookings. The control over data is also restricted, as most of the customer and booking data is managed by the platform itself.
+The proposed system offers a balanced and efficient solution by combining the advantages of both approaches while eliminating their drawbacks. It provides an online booking system similar to aggregator platforms but without any commission costs. It ensures high customization, allowing the system to handle both hotel rooms and event lawns seamlessly. Automation features such as real-time booking updates and SMS notifications improve operational efficiency and user experience.
+Furthermore, the proposed system gives full control over data to the hotel management, enabling better decision-making and transparency. By integrating modern technologies, the system ensures scalability, security, and reliability.
+Thus, the proposed solution proves to be more efficient, cost-effective, and adaptable compared to existing systems, making it highly suitable for modern hospitality management needs.
+1.5.5 Conclusion of Literature Survey
+The literature survey clearly indicates that while existing systems provide partial solutions, they fail to address the specific needs of independent hotels and event venues. The proposed system fills this gap by offering a cost-effective, customizable, and efficient solution that combines modern technologies with real-world applicability.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+2. Project Design
+2.1 Hardware and Software Requirements
+2.1.1 Hardware Requirements
+The hardware requirements for the proposed system are designed to support both development and deployment environments efficiently. Since the system is a web-based application, it does not require extremely high-end hardware but should meet minimum performance standards for smooth execution.
+1. Processor (CPU)
+A minimum of Intel Core i3 or equivalent processor is required for basic development and execution. However, for better performance, especially during simultaneous execution of frontend, backend, and database services, a multi-core processor such as Intel Core i5 or AMD Ryzen 5 is recommended. A powerful processor ensures faster compilation, efficient handling of multiple requests, and smooth multitasking.
+2. Memory (RAM)
+The minimum RAM requirement is 4 GB; however, 8 GB or higher is recommended. The development environment typically involves running multiple services simultaneously such as React development server, Node.js backend, and MongoDB database. Adequate RAM ensures that the system does not lag and provides a smooth user experience.
+3. Storage
+A minimum of 50 GB storage is required to install development tools, dependencies, and project files. Solid State Drives (SSD) are highly recommended over Hard Disk Drives (HDD) because they significantly improve read/write speeds, reducing application load times and improving overall system responsiveness.
+4. Internet Connectivity
+A stable internet connection is essential for:
+Accessing cloud database services (MongoDB Atlas) 
+Integrating third-party APIs (Fast2SMS) 
+Downloading libraries and dependencies 
+5. Input/Output Devices
+Standard input devices such as keyboard and mouse are required. A display with a minimum resolution of 1366×768 is recommended for better UI development and testing.
+2.1.2 Software Requirements
+The software requirements define the technologies and tools used to develop, test, and deploy the system. The project uses the MERN stack, which ensures consistency and scalability.
+1. Operating System
+The system can be developed on multiple operating systems such as:
+Windows 10/11 
+Linux (Ubuntu) 
+macOS 
+Windows is commonly used due to ease of setup and compatibility with development tools.
+2. Frontend Technologies
+React.js
+React is a JavaScript library used to build interactive user interfaces. It enables the development of reusable components and ensures efficient rendering using the Virtual DOM.
+Vite
+Vite is used as a build tool for React applications. It provides faster development server startup and optimized build performance.
+Tailwind CSS
+Tailwind CSS is a utility-first CSS framework used to design responsive and modern user interfaces efficiently.
+3. Backend Technologies
+Node.js
+Node.js is a runtime environment that allows JavaScript to run on the server side. It is event-driven and non-blocking, making it ideal for handling multiple requests.
+Express.js
+Express.js is a lightweight web framework for Node.js used to build RESTful APIs. It simplifies routing and middleware integration.
+4. Database
+MongoDB
+MongoDB is a NoSQL database that stores data in JSON-like documents. It is highly flexible and suitable for applications with dynamic data structures.
+Mongoose
+Mongoose is an Object Data Modeling (ODM) library used to interact with MongoDB. It provides schema-based validation and simplifies database operations.
+5. Security Technologies
+JSON Web Tokens (JWT)
+JWT is used for authentication and authorization. It ensures that only authenticated users can access protected routes.
+Bcrypt.js
+Bcrypt is used to hash user passwords before storing them in the database, ensuring data security.
+6. Third-Party APIs
+Fast2SMS API
+This API is used to send automated SMS notifications to users. It plays a crucial role in improving communication between the system and customers.
+7. Development Tools
+Visual Studio Code (VS Code): Code editor used for development 
+Postman: API testing tool 
+Git & GitHub: Version control and code management
+
+
+
+
+2.1.3 Summary
+The combination of these hardware and software components ensures that the system is:
+Efficient 
+Scalable 
+Secure 
+Easy to maintain 
+The use of modern technologies like React, Node.js, and MongoDB enables the development of a robust full-stack application capable of handling real-world scenarios.
+2.13 Technology Stack
+The proposed system is developed using the MERN Stack, which is a combination of modern technologies used to build scalable and efficient full-stack web applications. The MERN stack consists of MongoDB, Express.js, React.js, and Node.js, all of which use JavaScript as the primary programming language. This ensures consistency across both frontend and backend development.
+1. React.js (Frontend Technology)
+React.js is a popular JavaScript library used for building user interfaces, particularly for single-page applications (SPA). It allows developers to create reusable components that manage their own state and update efficiently.
+One of the key features of React is the Virtual DOM (Document Object Model). Instead of updating the entire webpage, React updates only the parts of the UI that have changed, which significantly improves performance.
+In this project, React is used to:
+Design the customer interface and admin dashboard 
+Handle user interactions such as form inputs and navigation 
+Manage application state using hooks like useState and useEffect 
+Communicate with the backend using Axios without reloading the page 
+React ensures a smooth and responsive user experience, which is essential for modern web applications.
+2. Node.js (Backend Runtime Environment)
+Node.js is a server-side runtime environment that allows JavaScript to be executed outside the browser. It is built on Chrome’s V8 engine and is known for its non-blocking, event-driven architecture.
+This makes Node.js highly efficient for handling multiple requests simultaneously, which is crucial for applications with multiple users accessing the system at the same time.
+In this project, Node.js is used to:
+Run the backend server 
+Handle incoming client requests 
+Process booking data and business logic 
+Manage asynchronous operations such as database queries and API calls 
+Node.js ensures high performance and scalability of the application.
+3. Express.js (Backend Framework)
+Express.js is a lightweight web application framework built on top of Node.js. It simplifies the process of building APIs and handling HTTP requests.
+It provides features such as routing, middleware, and error handling, making backend development more structured and efficient.
+In this project, Express.js is used to:
+Define API routes (e.g., booking, login, admin actions) 
+Implement middleware for authentication and validation 
+Handle request-response cycles 
+Connect the frontend with the database 
+Express.js acts as the backbone of the backend, ensuring smooth communication between different components of the system.
+4. Axios (HTTP Client)
+Axios is a promise-based HTTP client used to send requests from the frontend to the backend.
+In this project, Axios is used to:
+Send booking requests 
+Fetch booking data for the admin dashboard 
+Update booking status 
+It enables seamless communication between frontend and backend without page reloads.
+5. Tailwind CSS (Styling Framework)
+Tailwind CSS is a utility-first CSS framework used to design responsive and modern user interfaces.
+Instead of writing custom CSS, developers use predefined classes to style components quickly.
+In this project, Tailwind CSS is used to:
+Design the UI layout 
+Ensure responsiveness across devices 
+Create a clean and professional interface
+6. JSON Web Tokens (JWT) (Authentication & Security)
+JWT is used for secure authentication and authorization. When a user logs in, the server generates a token that is sent to the client.
+This token is used to verify the identity of the user for subsequent requests.
+In this project, JWT is used to:
+Protect admin routes 
+Maintain user sessions 
+Ensure secure communication
+7. Bcrypt.js (Password Security)
+Bcrypt is used to hash passwords before storing them in the database. This ensures that even if the database is compromised, the original passwords cannot be retrieved.
+
+
+
+
+
+
+
+8. Development Tools
+Visual Studio Code (VS Code)
+Used for writing and managing code.
+Postman
+Used for testing API endpoints.
+Git & GitHub
+Used for version control and collaboration.
+2.2 Database Design
+2.2.1 Introduction to Database Design
+Database design is a crucial part of any application as it defines how data is stored, organized, and retrieved efficiently. In this project, a NoSQL database (MongoDB) is used to handle dynamic and flexible data structures.
+Unlike traditional relational databases, MongoDB stores data in the form of documents (JSON-like format), which makes it suitable for applications where data can vary in structure.
+The database is designed to ensure:
+Data consistency 
+Efficient data retrieval 
+Scalability 
+Security 
+2.2.2 Choice of Database
+MongoDB is chosen due to the following advantages:
+Flexible Schema:
+It allows storing different types of booking data without strict table structures. 
+Scalability:
+It can handle large amounts of data and multiple users efficiently. 
+Performance:
+Faster read/write operations compared to traditional databases. 
+Ease of Integration:
+Works seamlessly with Node.js and Mongoose.
+
+2.2.3 Database Structure
+The system mainly consists of two collections:
+Users Collection 
+Bookings Collection
+2.2.4 User Schema Design
+The User schema stores information about registered users.
+Fields:
+name – Stores the user’s name 
+email – Unique identifier for login 
+password – Encrypted password using Bcrypt 
+isAdmin – Boolean value to differentiate admin and user
+Purpose:
+Store booking requests 
+Track booking status 
+Enable admin control
+2.2.6 Relationship Between Entities
+The system follows a one-to-many relationship:
+One User → Many Bookings
+This is implemented using ObjectID reference in MongoDB.
+This allows:
+Easy retrieval of user bookings 
+Efficient data linking 
+Better data organization 
+2.2.7 Data Validation
+Data validation is implemented using Mongoose schemas.
+Validation Includes:
+Required fields 
+Email format validation 
+Date constraints 
+Status restrictions 
+This ensures that only valid and consistent data is stored in the database.
+2.2.8 CRUD Operations
+The system supports all basic database operations:
+Create: Add new user or booking 
+Read: Fetch booking details 
+Update: Change booking status 
+Delete: Remove records (if needed) 
+These operations are handled through backend APIs
+2.2.9 Advantages of Database Design
+Flexible and scalable structure 
+Easy integration with MERN stack 
+Efficient data retrieval 
+Reduced redundancy 
+Secure storage
+Conclusion
+The database design of the system ensures efficient storage and management of user and booking data. By using MongoDB and Mongoose, the system achieves flexibility, scalability, and performance, making it suitable for real-world applications.
+2.3 Time / Hours Estimation
+2.3.1 Introduction
+Time and effort estimation is an essential part of software development as it helps in planning, resource allocation, and tracking project progress. It ensures that the project is completed within a defined timeline while maintaining quality.
+For the Smart Hotel and Event Lawn Booking Management System, the development process was divided into multiple phases. Each phase required a specific amount of time based on its complexity and importance.
+
+
+
+2.3.2 Development Phases
+The project development was carried out in a structured manner, following different stages of the Software Development Life Cycle (SDLC).
+1. Requirement Analysis
+In this phase, the project requirements were identified and analyzed. The main objective was to understand the problems faced by hotel management systems and define the features required in the solution.
+2. System Design
+This phase involved designing the architecture of the system, including database structure, system modules, and overall workflow.
+3. Backend Development
+The backend was developed using Node.js and Express.js. This included creating APIs, implementing authentication, and handling database operations.
+4. Frontend Development
+The frontend was built using React.js. It included designing user interfaces, implementing forms, and integrating with backend APIs.
+5. Integration
+In this phase, the frontend and backend were connected, ensuring smooth communication between them.
+6. Testing
+The system was tested for functionality, performance, and security to ensure it works correctly under different scenarios.
+7. Documentation
+Finally, the project report and documentation were prepared.
+
+
+
+
+
+
+
+
+2.3.3 Time Estimation Table
+Table 2.3.3.1
+
+Total Effort Calculation
+The total estimated time required for the development of the project is approximately 48 to 59 hours. Since the project was developed by a team of two members, the workload was distributed equally among the team members.
+Each member contributed approximately 24 to 30 hours, depending on the complexity of assigned tasks such as frontend development, backend implementation, testing, and documentation.
+This distribution of work helped in completing the project efficiently within the given timeline.
+
+
+
+
+
+3. System Architecture
+3.1 System Architecture / Block Diagram
+3.1.1 Introduction
+System architecture defines the overall structure of the application and how different components interact with each other. The proposed system follows a client-server architecture, where the frontend, backend, database, and external services work together to provide a seamless booking experience.
+This architecture ensures:
+Separation of concerns 
+Scalability 
+Security 
+Efficient data handling
+3.1.2 System Architecture Diagram:
+Fig3.1.2.1
+
+
+
+3.1.3 Working of the System
+The system works in a structured flow where each component performs a specific role.
+Step 1: User Interaction (Frontend)
+The user interacts with the system through a web interface built using React.js. The user can register, log in, and submit booking requests.
+Step 2: Request Handling (Backend)
+When a user performs an action (such as booking), the frontend sends an HTTP request to the backend server using Axios. The backend, built using Node.js and Express.js, processes the request.
+Step 3: Data Processing
+The backend validates the data, checks for errors, and executes business logic such as:
+Validating dates 
+Checking user authentication 
+Preparing booking data 
+Step 4: Database Interaction
+The backend communicates with MongoDB using Mongoose. It stores or retrieves data such as:
+User details 
+Booking records 
+Step 5: Admin Action
+The admin logs into the dashboard and views all booking requests. The admin can approve or reject bookings.
+Step 6: Notification System
+When the booking status is updated, the backend triggers the Fast2SMS API to send an SMS notification to the user.
+Step 7: Response to Client
+The backend sends a response back to the frontend, and the UI updates accordingly without reloading the page.
+
+3.2 Authentication Module
+3.2.1 Introduction
+Authentication is a critical component of any web application as it ensures that only authorized users can access the system. In the proposed system, authentication is implemented using JSON Web Tokens (JWT) and Bcrypt.js to provide secure access control.
+The authentication module is responsible for:
+User registration 
+User login 
+Session management 
+Role-based access control
+3.2.2 User Registration Process
+During registration, the user provides basic details such as name, email, and password.
+Steps Involved:
+User enters registration details in the frontend form 
+Data is sent to backend via API request 
+Backend validates input data 
+Password is encrypted using Bcrypt 
+User data is stored in MongoDB 
+Security Feature:
+Password is never stored in plain text 
+Bcrypt hashing ensures data protection
+3.2.3 User Login Process
+When a user logs in, the system verifies their credentials.
+Steps Involved:
+User enters email and password 
+Backend checks if user exists 
+Password is compared using Bcrypt 
+If valid, a JWT token is generated 
+Token is sent to frontend
+3.2.4 JSON Web Token (JWT) Mechanism
+JWT is used to maintain user sessions securely.
+How it Works:
+After login, a token is generated 
+Token contains user ID and role 
+Token is stored on client side 
+Token is sent with every request 
+Purpose:
+Verify user identity 
+Protect routes 
+Avoid repeated login
+3.2.5 Role-Based Access Control
+The system differentiates between:
+User → Can book rooms/lawns 
+Admin → Can approve/reject bookings 
+Access is controlled using:
+isAdmin field in database 
+Middleware in backend
+3.2.6 Middleware Implementation
+Middleware functions are used to:
+Verify JWT token 
+Check user role 
+Allow or deny access 
+Example Functions:
+Verify Token 
+Verify Admin 
+This ensures that unauthorized users cannot access admin features.
+3.2.7 Security Features
+The authentication module provides multiple security layers:
+Password hashing using Bcrypt 
+Token-based authentication using JWT 
+Protected API routes 
+Input validation 
+These features ensure that user data is safe and secure.
+
+4. Results and Discussion
+4.1 Source Code
+4.1.1 Introduction
+The implementation phase involves converting the system design into actual working code using the MERN stack. The project is divided into frontend and backend components, which communicate with each other through REST APIs.
+The source code is structured in a modular way to ensure maintainability, scalability, and readability.
+4.1.2 Backend Implementation (Node.js + Express.js)
+The backend is responsible for handling business logic, authentication, and database operations. It is developed using Node.js and Express.js.
+Key Functionalities:
+User registration and login 
+Booking creation 
+Admin operations (approve/reject bookings) 
+Data validation
+Eg. 4.2.1.1User Registration API:
+Code 4.1.2.1: auth.js
+// routes/auth.js
+
+router.post('/register', async (req, res) => {
+try {
+const { name, email, password } = req.body;
+
+// Check if user already exists
+const userExists = await User.findOne({ email });
+if (userExists) {
+return res.status(400).json({ message: "User already exists" });
+}
+
+// Hash password
+const salt = await bcrypt.genSalt(10);
+const hashedPassword = await bcrypt.hash(password, salt);
+
+// Create user
+const user = new User({
+name,
+email,
+password: hashedPassword
+});
+
+await user.save();
+
+res.status(201).json({ message: "User registered successfully" });
+} catch (error) {
+res.status(500).json({ message: "Server error" });
+}
+});
+Eg. 4.1.2.2: Booking API
+Code 4.1.2.2: booking.js
+// routes/booking.js
+
+router.post('/create', verifyToken, async (req, res) => {
+    try {
+        const booking = new Booking({
+            userId: req.user.id,
+            roomType: req.body.roomType,
+            checkInDate: req.body.checkInDate,
+            checkOutDate: req.body.checkOutDate,
+            status: "Pending"
+        });
+
+        await booking.save();
+
+        res.status(201).json({ message: "Booking created successfully" });
+    } catch (error) {
+        res.status(500).json({ message: "Error creating booking" });
+    }
+});
+4.1.3 Frontend Implementation (React.js)
+The frontend is developed using React.js and is responsible for user interaction and UI rendering.
+Key Features:
+Login and registration forms 
+Booking form 
+Admin dashboard 
+Dynamic UI updates
+Eg. 4.1.3.1: Booking Form (React Component)
+import React, { useState } from "react";
+import axios from "axios";
+
+function BookingForm() {
+  const [roomType, setRoomType] = useState("");
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    try {
+      await axios.post("/api/booking/create", { roomType });
+      alert("Booking Successful");
+    } catch (error) {
+      alert("Error occurred");
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <input
+        type="text"
+        placeholder="Room Type"
+        onChange={(e) => setRoomType(e.target.value)}
+      />
+      <button type="submit">Book Now</button>
+    </form>
+  );
+}
+
+export default BookingForm;
+4.1.4 Authentication Implementation
+Authentication is implemented using JWT and Bcrypt.
+Steps:
+User logs in 
+Backend verifies credentials 
+JWT token is generated 
+Token is sent to frontend 
+Token is used for protected routes
+4.1.5 Database Integration
+Mongoose is used to interact with MongoDB.
+Eg. 4.1.5.1 Booking Schema
+const bookingSchema = new mongoose.Schema({
+  userId: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
+  roomType: String,
+  checkInDate: Date,
+  checkOutDate: Date,
+  status: { type: String, default: "Pending" }
+});
+4.2 Screenshots and Outputs
+4.2.1 Introduction
+This section presents the graphical user interface (GUI) of the system along with the outputs obtained during execution. The screenshots demonstrate how different modules of the system function and how users interact with the application.
+4.2.2 Home Page Interface
+Fig.4.2.2.1
+
+
+
+
+
+Fig 4.2.2.2
+
+Fig 4.2.2.3
+
+The home page serves as the landing interface of the application. It provides an overview of the hotel services, including available rooms and event lawns. The design is responsive and user-friendly, allowing easy navigation to different sections such as login, registration, and booking.
+Output:
+Displays hotel details 
+Navigation menu for users 
+Attractive UI for better user engagement 
+
+
+4.2.3 User Registration Page
+Fig 4.2.3.1
+
+The registration page allows new users to create an account by entering details such as name, email, and password. Input validation is applied to ensure correct data entry.
+Output:
+Successful user registration 
+Data stored securely in database 
+Error messages for invalid inputs
+4.2.4 User Login Page
+Fig 4.2.4.1
+
+
+The login page allows registered users to access the system. The entered credentials are verified using backend authentication.
+Output:
+Successful login redirects to dashboard 
+Invalid login shows error message 
+JWT token generated for session
+4.2.5 Booking Form Interface
+Fig 4.2.5.1
+
+This page allows users to book rooms or event lawns by selecting required details such as type and dates.
+Output:
+Booking request submitted successfully 
+Data stored with status “Pending” 
+Input validation ensures correct entries
+
+
+4.2.6 Admin Dashboard
+Fig 4.2.6.1
+The admin dashboard provides a complete overview of all booking requests. It allows filtering and management of bookings.
+Output:
+Displays all booking records 
+Shows status (Pending, Confirmed, Rejected) 
+Allows admin actions
+4.3 Test Cases
+4.3.1 Introduction
+Testing is an essential phase of software development that ensures the system works correctly and meets all functional requirements. It helps in identifying errors, validating outputs, and improving system reliability.
+In this project, various test cases were executed to verify the functionality of different modules such as authentication, booking system, admin control, and database operations.
+4.3.2 Testing Objectives
+The main objectives of testing are:
+To verify system functionality 
+To ensure error-free execution 
+To validate user inputs 
+To check system performance 
+To ensure security and data integrity
+4.3.3 Types of Testing Performed
+1. Functional Testing
+Checks whether each feature works correctly.
+2. Validation Testing
+Ensures correct input handling.
+3. Security Testing
+Verifies authentication and authorization.
+4. Integration Testing
+Ensures frontend and backend work together.
+4.3.4 Test Cases Table
+
+4.3.5 System Validation
+The system was validated by testing different scenarios:
+All modules worked as expected 
+No major errors were found 
+Data was stored correctly in database 
+Authentication system was secure 
+Admin functionalities worked properly
+
+
+
+5. Conclusion & References
+5.1 Conclusion
+The Smart Hotel and Event Lawn Booking Management System successfully addresses the challenges faced by traditional booking systems by providing a modern, automated, and centralized solution. The system replaces manual processes with a digital platform that ensures accuracy, efficiency, and ease of management.
+Through the implementation of a full-stack web application using the MERN stack, the project demonstrates how modern technologies can be used to solve real-world problems in the hospitality industry. The system allows users to book rooms and event lawns conveniently, while providing administrators with complete control over booking management.
+The integration of features such as authentication, real-time booking updates, and a centralized database ensures that the system operates reliably and securely. The admin dashboard enables efficient decision-making by providing a clear overview of all booking activities.
+Overall, the project achieves its primary objectives of:
+Eliminating manual errors 
+Preventing booking conflicts 
+Improving communication between users and administrators 
+Providing a scalable and efficient system 
+5.2 Advantages 
+The proposed Smart Hotel and Event Lawn Booking Management System offers several advantages over traditional and existing systems.
+1. Centralized Booking Management
+The system provides a single platform where all booking data is stored and managed. This eliminates the need for maintaining multiple records and ensures better organization of data.
+2. Reduction in Human Errors
+Since the system automates booking processes, it significantly reduces errors such as double booking, incorrect data entry, and miscommunication.
+3. User-Friendly Interface
+The frontend is designed using React, making it intuitive and easy to use. Users can easily navigate through the system and perform actions like booking and login without difficulty.
+4. Secure Authentication System
+The system uses JWT and Bcrypt for authentication and password security, ensuring that user data is protected from unauthorized access.
+5. Efficient Admin Control
+The admin dashboard provides full control over booking management. Admins can view, approve, or reject bookings efficiently, improving operational management.
+6. Real-Time Data Handling
+The system updates booking status instantly, ensuring that both users and admins have access to the latest information.
+7. Scalability
+The use of MERN stack makes the system scalable, allowing it to handle multiple users and future enhancements easily.
+8. Cost-Effective Solution
+Unlike aggregator platforms, this system does not involve any commission fees, making it economical for hotel owners.
+5.3 Future Scope
+The system has significant potential for expansion and improvement.
+1. Online Payment Integration
+Integration with payment gateways like Razorpay or Stripe will allow users to make secure payments during booking, ensuring confirmed reservations and reducing fake requests.
+2. AI-Based Dynamic Pricing
+Artificial Intelligence can be used to dynamically adjust pricing based on:
+Demand 
+Seasonal trends 
+Local events 
+This can maximize revenue and optimize resource utilization.
+3. Mobile Application Development
+Developing a mobile application (Android/iOS) will increase accessibility and allow users to make bookings on the go.
+4. Real-Time Availability Calendar
+A visual calendar interface can be added to display available and booked dates, improving user decision-making.
+5. Automated Conflict Detection
+The system can be enhanced to automatically detect and prevent overlapping bookings without requiring manual admin intervention.
+6. Advanced Analytics Dashboard
+Future versions can include analytics features such as:
+Occupancy rates 
+Revenue trends 
+Peak booking periods 
+7. Integration with IoT and Smart Systems
+The system can be integrated with smart hotel technologies such as automated room access, smart lighting, and digital check-in systems.
+5.4 References
+[1] D. Flanagan, JavaScript: The Definitive Guide, 7th ed., O'Reilly Media, 2020.
+[2] E. Balagurusamy, Programming with Java, 6th ed., McGraw Hill Education, 2019.
+[3] I. Sommerville, Software Engineering, 10th ed., Pearson Education, 2015.
+[4] React Documentation, “React – A JavaScript library for building user interfaces,” Available: https://reactjs.org
+[5] Node.js Documentation, “Node.js Official Documentation,” Available: https://nodejs.org
+[6] MongoDB Documentation, “MongoDB Manual,” Available: https://www.mongodb.com
+[7] Express.js Documentation, “Fast, unopinionated, minimalist web framework for Node.js,” Available: https://expressjs.com
+[8] Mongoose Documentation, “Mongoose ODM Library,” Available: https://mongoosejs.com

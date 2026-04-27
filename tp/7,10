@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<div style="background:black; padding:10px;">
+    <a href="#" style="color:white; margin:10px;">Home</a>
+    <a href="#" style="color:white; margin:10px;">About</a>
+    <a href="#" onclick="toggle()" style="color:white; margin:10px;">Menu ▼</a>
+
+    <div id="drop" style="display:none; background:gray;">
+        <a href="#">Item 1</a><br>
+        <a href="#">Item 2</a>
+    </div>
+</div>
+
+<script>
+function toggle() {
+    let x = document.getElementById("drop");
+
+    if (x.style.display == "block")
+        x.style.display = "none";
+    else
+        x.style.display = "block";
+}
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+    .ans {
+        display: none;
+        margin: 5px;
+    }
+</style>
+</head>
+<body>
+
+<h2>FAQ</h2>
+
+<p onclick="toggle(1)">Q1: What is HTML?</p>
+<div id="a1" class="ans">HTML is markup language</div>
+
+<p onclick="toggle(2)">Q2: What is CSS?</p>
+<div id="a2" class="ans">CSS is for styling</div>
+
+<script>
+    function toggle(n) {
+        let x = document.getElementById("a" + n);
+            x.style.display = "block";
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing Toggle Interface</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Our Plans</h1>
+        <div class="toggle-box">
+            <span>Monthly</span>
+            <label class="switch">
+                <input type="checkbox" id="toggle" onchange="changePrice()">
+                <span class="slider"></span>
+            </label>
+            <span>Yearly</span>
+        </div>
+        <div class="cards">
+            <div class="card">
+                <h2>Basic</h2>
+                <h3 id="basePrice">199/month</h3>
+                <p>1 User</p>
+                <p>Baisc Support</p>
+                <p>5Gb Storage</p>
+                <button>Choose Plan</button>
+
+            </div>
+            <div class="card">
+                <h2>Standard</h2>
+                <h3 id="standardPrice">499/month</h3>
+                <p>5 User</p>
+                <p>Priority suport</p>
+                <p>25Gb Storage</p>
+                <button>Choose Plan</button>
+
+            </div>
+            <div class="card">
+                <h2>Premium</h2>
+                <h3 id="premiumPrice">999/month</h3>
+                <p>Unlimited User</p>
+                <p>24/7 Support + Priority Support</p>
+                <p>100Gb Storage</p>
+                <button>Choose Plan</button>
+
+            </div>
+        </div>
+    </div>
+    <script src = "script.js"></script>
+</body>
+
+</html>

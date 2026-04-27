@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Coca-Cola Distributor - Retailer Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#F40009",
+                        "on-primary": "#ffffff",
+                        "surface": "#ffffff",
+                        "background": "#f4f4f5",
+                        "secondary": "#000000",
+                        "surface-container-low": "#fafafa",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#f4f4f5",
+                        "outline-variant": "#e4e4e7",
+                        "on-surface": "#09090b",
+                        "outline": "#71717a",
+                        "error": "#dc2626"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f4f4f5; color: #09090b; }
+        .font-manrope { font-family: 'Manrope', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .coca-cola-red { color: #F40009; }
+        .bg-coca-cola-red { background-color: #F40009; }
+    </style>
+</head>
+<body class="flex min-h-screen bg-zinc-50 dark:bg-zinc-900">
+<!-- SideNavBar from COMPONENTS_9 -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-zinc-50 border-r border-zinc-200 flex flex-col p-4 space-y-2 font-inter text-sm font-semibold">
+<div class="mb-10 px-4 pt-4">
+<h1 class="text-xl font-black tracking-tighter text-red-600">Coca-Cola Global</h1>
+<p class="text-[10px] text-zinc-500 font-medium uppercase tracking-widest">Logistics Hub</p>
+</div>
+<nav class="flex-grow space-y-1">
+<a class="flex items-center space-x-3 px-4 py-2 bg-red-50 text-red-700 rounded-lg transition-transform active:scale-98" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="dashboard">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-2 text-zinc-500 hover:bg-zinc-100 transition-all active:scale-98" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="receipt_long">receipt_long</span>
+<span>Order History</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-2 text-zinc-500 hover:bg-zinc-100 transition-all active:scale-98" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="inventory_2">inventory_2</span>
+<span>Inventory</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-2 text-zinc-500 hover:bg-zinc-100 transition-all active:scale-98" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="leaderboard">leaderboard</span>
+<span>Analytics</span>
+</a>
+</nav>
+<div class="mt-auto space-y-2">
+<button class="w-full bg-red-600 hover:bg-red-700 text-white py-2.5 rounded-lg text-sm font-bold shadow-sm transition-all active:scale-95 mb-4">
+            New Order
+        </button>
+<div class="px-4 py-4 flex items-center space-x-3 border-t border-zinc-200">
+<div class="w-10 h-10 rounded-full bg-zinc-200 overflow-hidden border border-zinc-300">
+<img alt="Distributor Profile" class="w-full h-full object-cover" data-alt="professional portrait of a beverage logistics manager" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsv7G3LWDup_7HKN98Vohxv3QYT5Wav_DVudeYq0j171zZMEP79jxiLkvEq1Nn3b-_cYzOqfI1xiAZyyHQ-YqnZeGQVZfANFpUd24t3JAfy20Xc7tIdoaueTLUGM63-49KGixH-ooGmmoc407g3p2GSW6I2zmFtwKhPLOpVawFl_UCPOjunt3hqEVBKuqKN8954KAd6-bp3RP22Km3oahBZXhLlCscGgeGiM-xok-6qv4CoVrW4VbT-lEIywfLhBQyYQ5xSzK7AqE"/>
+</div>
+<div class="overflow-hidden">
+<p class="text-xs font-bold text-zinc-900 truncate">Julianne V.</p>
+<p class="text-[10px] text-zinc-500 uppercase tracking-wider">Premium Partner</p>
+</div>
+</div>
+<a class="flex items-center space-x-3 px-4 py-2 text-zinc-500 hover:bg-zinc-100 transition-all" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="settings">settings</span>
+<span class="text-xs">Settings</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 flex-grow p-12 bg-zinc-50">
+<!-- Editorial Header Section -->
+<header class="flex justify-between items-end mb-12">
+<div class="space-y-1">
+<span class="text-[10px] font-bold text-red-600 uppercase tracking-[0.2em]">Live Supply Chain</span>
+<h2 class="text-3xl font-extrabold font-manrope text-zinc-900 tracking-tight italic">Operations Dashboard</h2>
+</div>
+<div class="flex items-center gap-4">
+<div class="text-right">
+<p class="text-[10px] font-medium text-zinc-400 uppercase tracking-widest">Reporting Period</p>
+<p class="text-sm font-semibold text-red-600">Oct 01 — Oct 24, 2024</p>
+</div>
+<button class="bg-red-600 hover:bg-red-700 text-white px-6 py-2.5 rounded-lg text-sm font-bold transition-all duration-200 flex items-center gap-2 shadow-sm active:scale-95">
+<span class="material-symbols-outlined text-sm" data-icon="download">download</span>
+                Export Logistics
+            </button>
+</div>
+</header>
+<!-- KPI Cards Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+<!-- Total Sales Card -->
+<div class="bg-white p-8 rounded-lg border border-zinc-200 relative overflow-hidden group shadow-sm">
+<div class="relative z-10">
+<p class="text-xs font-bold text-zinc-500 uppercase tracking-widest mb-4">Total Revenue</p>
+<h3 class="text-4xl font-extrabold font-manrope text-red-600 mb-2">$142,850.40</h3>
+<div class="flex items-center gap-1.5 text-green-600 font-semibold text-sm">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+<span>+12.4% vs prev. month</span>
+</div>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-[0.03] group-hover:opacity-[0.07] transition-opacity">
+<span class="material-symbols-outlined text-9xl" data-icon="payments">payments</span>
+</div>
+</div>
+<!-- Active Orders Card -->
+<div class="bg-white p-8 rounded-lg border border-zinc-200 relative overflow-hidden group shadow-sm">
+<div class="relative z-10">
+<p class="text-xs font-bold text-zinc-500 uppercase tracking-widest mb-4">In-Transit Orders</p>
+<h3 class="text-4xl font-extrabold font-manrope text-red-600 mb-2">324</h3>
+<div class="flex items-center gap-1.5 text-zinc-600 font-semibold text-sm">
+<span class="material-symbols-outlined text-sm" data-icon="local_shipping">local_shipping</span>
+<span>84 trucks dispatched</span>
+</div>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-[0.03] group-hover:opacity-[0.07] transition-opacity">
+<span class="material-symbols-outlined text-9xl" data-icon="package_2">package_2</span>
+</div>
+</div>
+<!-- Stock Alerts Card -->
+<div class="bg-white p-8 rounded-lg border border-red-100 relative overflow-hidden group shadow-sm">
+<div class="relative z-10">
+<p class="text-xs font-bold text-red-500 uppercase tracking-widest mb-4">SKU Alerts</p>
+<h3 class="text-4xl font-extrabold font-manrope text-red-600 mb-2">12</h3>
+<div class="flex items-center gap-1.5 text-zinc-500 font-medium text-sm">
+<span class="material-symbols-outlined text-sm" data-icon="warning">warning</span>
+<span>Low stock on Classic 500ml</span>
+</div>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-[0.03] group-hover:opacity-[0.07] transition-opacity text-red-600">
+<span class="material-symbols-outlined text-9xl" data-icon="inventory_2">inventory_2</span>
+</div>
+</div>
+</section>
+<!-- Analytics Bento Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+<!-- Sales Trend Chart -->
+<div class="lg:col-span-2 bg-white p-8 rounded-lg shadow-sm border border-zinc-200">
+<div class="flex justify-between items-center mb-10">
+<div>
+<h4 class="text-lg font-bold font-manrope text-zinc-900">Volume Thru-put</h4>
+<p class="text-sm text-zinc-500">Case volume distribution across key accounts</p>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-1 text-xs font-bold rounded-full bg-red-600 text-white">Live</button>
+<button class="px-4 py-1 text-xs font-bold rounded-full text-zinc-400 hover:bg-zinc-100 transition-colors">Historical</button>
+</div>
+</div>
+<!-- Simulated Chart -->
+<div class="h-64 flex items-end gap-3 px-4">
+<div class="flex-1 bg-zinc-100 rounded-t h-[40%] hover:bg-red-100 transition-colors duration-200"></div>
+<div class="flex-1 bg-zinc-100 rounded-t h-[60%] hover:bg-red-100 transition-colors duration-200"></div>
+<div class="flex-1 bg-zinc-100 rounded-t h-[45%] hover:bg-red-100 transition-colors duration-200"></div>
+<div class="flex-1 bg-zinc-100 rounded-t h-[80%] hover:bg-red-100 transition-colors duration-200"></div>
+<div class="flex-1 bg-red-600 rounded-t h-[95%]"></div>
+<div class="flex-1 bg-zinc-100 rounded-t h-[70%] hover:bg-red-100 transition-colors duration-200"></div>
+<div class="flex-1 bg-zinc-100 rounded-t h-[55%] hover:bg-red-100 transition-colors duration-200"></div>
+<div class="flex-1 bg-zinc-100 rounded-t h-[90%] hover:bg-red-100 transition-colors duration-200"></div>
+<div class="flex-1 bg-zinc-100 rounded-t h-[65%] hover:bg-red-100 transition-colors duration-200"></div>
+</div>
+<div class="mt-6 pt-6 border-t border-zinc-100 flex justify-between text-[10px] font-bold text-zinc-400 uppercase tracking-widest">
+<span>Oct 18</span>
+<span>Oct 19</span>
+<span>Oct 20</span>
+<span>Oct 21</span>
+<span>Oct 22</span>
+<span>Today</span>
+</div>
+</div>
+<!-- Market Trends (High Energy Red) -->
+<div class="bg-red-600 p-8 rounded-lg text-white flex flex-col justify-between shadow-lg">
+<div>
+<h4 class="text-lg font-bold font-manrope mb-6 italic tracking-tight">Demand Velocity</h4>
+<ul class="space-y-6">
+<li class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-lg" data-icon="liquor">liquor</span>
+</div>
+<span class="text-sm font-bold">Coke Classic 500ml</span>
+</div>
+<span class="text-white text-sm font-black">42%</span>
+</li>
+<li class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-lg" data-icon="eco">eco</span>
+</div>
+<span class="text-sm font-bold">Zero Sugar Range</span>
+</div>
+<span class="text-white text-sm font-black">28%</span>
+</li>
+<li class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-lg" data-icon="water_drop">water_drop</span>
+</div>
+<span class="text-sm font-bold">SmartWater Still</span>
+</div>
+<span class="text-white text-sm font-black">15%</span>
+</li>
+</ul>
+</div>
+<div class="mt-8 pt-8 border-t border-white/20">
+<p class="text-xs text-red-50 italic font-medium leading-relaxed">"High-velocity ordering detected in metropolitan sectors. Suggest increasing Zero Sugar stock by 10%."</p>
+</div>
+</div>
+</div>
+<!-- Recent Orders Table Section -->
+<section class="bg-white rounded-lg shadow-sm border border-zinc-200 overflow-hidden">
+<div class="px-8 py-6 border-b border-zinc-200 flex justify-between items-center">
+<h4 class="text-lg font-bold font-manrope text-zinc-900">Recent Shipments</h4>
+<a class="text-xs font-bold text-red-600 uppercase tracking-widest hover:underline transition-all" href="#">Full Logistics Logs</a>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-zinc-50">
+<th class="px-8 py-4 text-[10px] font-bold text-zinc-400 uppercase tracking-widest">Tracking ID</th>
+<th class="px-8 py-4 text-[10px] font-bold text-zinc-400 uppercase tracking-widest">Retailer / Location</th>
+<th class="px-8 py-4 text-[10px] font-bold text-zinc-400 uppercase tracking-widest">Volume (Cases)</th>
+<th class="px-8 py-4 text-[10px] font-bold text-zinc-400 uppercase tracking-widest">Order Value</th>
+<th class="px-8 py-4 text-[10px] font-bold text-zinc-400 uppercase tracking-widest">Status</th>
+<th class="px-8 py-4 text-[10px] font-bold text-zinc-400 uppercase tracking-widest"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-zinc-100">
+<tr class="hover:bg-zinc-50 transition-colors duration-200">
+<td class="px-8 py-5 text-sm font-bold text-red-600">#KO-94021</td>
+<td class="px-8 py-5">
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-zinc-900">Main St. Hypermarket</span>
+<span class="text-xs text-zinc-500">Bay 4 - Warehouse 2</span>
+</div>
+</td>
+<td class="px-8 py-5 text-sm text-zinc-900 font-medium">450 Cases</td>
+<td class="px-8 py-5 text-sm font-black text-zinc-900">$4,240.00</td>
+<td class="px-8 py-5">
+<span class="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-zinc-900 text-white">In Loading</span>
+</td>
+<td class="px-8 py-5 text-right">
+<button class="text-zinc-400 hover:text-red-600 transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-zinc-50 transition-colors duration-200">
+<td class="px-8 py-5 text-sm font-bold text-red-600">#KO-93988</td>
+<td class="px-8 py-5">
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-zinc-900">Stadium Supply Co.</span>
+<span class="text-xs text-zinc-500">North Gate Distribution</span>
+</div>
+</td>
+<td class="px-8 py-5 text-sm text-zinc-900 font-medium">1,200 Cases</td>
+<td class="px-8 py-5 text-sm font-black text-zinc-900">$12,800.00</td>
+<td class="px-8 py-5">
+<span class="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-green-100 text-green-700">Delivered</span>
+</td>
+<td class="px-8 py-5 text-right">
+<button class="text-zinc-400 hover:text-red-600 transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-zinc-50 transition-colors duration-200">
+<td class="px-8 py-5 text-sm font-bold text-red-600">#KO-93972</td>
+<td class="px-8 py-5">
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-zinc-900">Gas Station Network</span>
+<span class="text-xs text-zinc-500">Multi-drop Route 12</span>
+</div>
+</td>
+<td class="px-8 py-5 text-sm text-zinc-900 font-medium">210 Cases</td>
+<td class="px-8 py-5 text-sm font-black text-zinc-900">$6,150.00</td>
+<td class="px-8 py-5">
+<span class="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-red-100 text-red-700">Delayed</span>
+</td>
+<td class="px-8 py-5 text-right">
+<button class="text-zinc-400 hover:text-red-600 transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Footer from COMPONENTS_9 -->
+<footer class="mt-20 border-t border-zinc-200 py-12 flex flex-col md:flex-row justify-between items-center font-inter text-xs uppercase tracking-widest">
+<p class="text-zinc-400">© 2024 Coca-Cola Distribution. All rights reserved.</p>
+<div class="flex gap-8 mt-4 md:mt-0">
+<a class="text-zinc-400 hover:text-zinc-900 transition-colors" href="#">Privacy Policy</a>
+<a class="text-zinc-400 hover:text-zinc-900 transition-colors" href="#">Terms of Service</a>
+<a class="text-zinc-400 hover:text-zinc-900 transition-colors" href="#">Contact Support</a>
+<a class="text-zinc-400 hover:text-zinc-900 transition-colors" href="#">Global Reach</a>
+</div>
+</footer>
+</main>
+</body></html>

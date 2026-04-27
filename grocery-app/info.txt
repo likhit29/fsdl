@@ -1,0 +1,5 @@
+cd c:\Users\likhi\OneDrive\Desktop\fsdl\grocery-app\server
+node server.js
+
+🛒 FreshCart Server running at http://localhost:3000
+Ctrl + C

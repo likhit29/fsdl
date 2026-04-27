@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<input id="note">
+<button onclick="add()">Add</button>
+
+<ul id="list"></ul>
+
+<script>
+let arr = JSON.parse(localStorage.getItem("notes")) || [];
+
+function add() {
+    let val = document.getElementById("note").value;
+    arr.push(val);
+    save();
+    show();
+}
+
+function del(i) {
+    arr.splice(i, 1);
+    save();
+    show();
+}
+
+function edit(i) {
+    let val = prompt("Edit note:", arr[i]);
+    if (val) arr[i] = val;
+    save();
+    show();
+}
+
+function save() {
+    localStorage.setItem("notes", JSON.stringify(arr));
+}
+
+function show() {
+    let out = "";
+
+    for (let i = 0; i < arr.length; i++) {
+        out += "<li>" + arr[i];
+        out += " <button onclick='edit(" + i + ")'>Edit</button>";
+        out += " <button onclick='del(" + i + ")'>X</button></li>";
+    }
+
+    document.getElementById("list").innerHTML = out;
+}
+
+show();
+</script>
+
+</body>
+</html>

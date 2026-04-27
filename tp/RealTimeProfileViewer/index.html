@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Time Profile Viewer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Real Time Profile Previewer</h1>
+        <div class="main-box">
+            <div class="form-box">
+                <h2>Enter Details</h2>
+                <input type="text" id="nameinput" placeholder="Enter your name" oninput="updateProfile()">
+                <input type="text"id= "roleinput" placeholder="Enter your role" oninput="updateProfile()">
+                <textarea id="bio" placeholder="Enter something about you" oninput="updateProfile()"></textarea>
+            </div>
+            <div class="preview">
+                <div class="profile-image"></div>
+                <h2 id = "name">Your Name</h2>
+                <h3 id = "role">Your Role</h3>
+                <p id="bioi">Your Bio</p>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

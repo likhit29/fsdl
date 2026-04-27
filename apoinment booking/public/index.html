@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meridian — Book Your Appointment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ══ Header ══════════════════════════════════════════════════════════════ -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-mark">✦</span>
+      <span class="logo-text">Meridian</span>
+    </div>
+    <nav class="header-nav">
+      <button class="nav-btn active" data-view="book">Book</button>
+      <button class="nav-btn" data-view="manage">My Appointments</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ══ Hero ════════════════════════════════════════════════════════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Premium Healthcare & Wellness</p>
+    <h1 class="hero-title">Your well-being,<br /><em>perfectly scheduled.</em></h1>
+    <p class="hero-sub">Book appointments with our expert practitioners in seconds.</p>
+    <button class="cta-btn" id="heroCtaBtn">Reserve Your Time →</button>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">2,400+</span><span class="stat-label">Happy Clients</span></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><span class="stat-num">12</span><span class="stat-label">Specialists</span></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><span class="stat-num">6</span><span class="stat-label">Services</span></div>
+  </div>
+</section>
+
+<!-- ══ Main Views ═══════════════════════════════════════════════════════════ -->
+<main class="main-content" id="mainContent">
+
+  <!-- ── BOOKING VIEW ──────────────────────────────────────────────────── -->
+  <div class="view active" id="view-book">
+    <div class="view-header">
+      <h2 class="view-title">Book an Appointment</h2>
+      <p class="view-sub">Follow the steps below to reserve your session.</p>
+    </div>
+
+    <!-- Step Progress -->
+    <div class="stepper" id="stepper">
+      <div class="step active" data-step="1">
+        <div class="step-circle"><span>1</span></div>
+        <span class="step-label">Service</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step" data-step="2">
+        <div class="step-circle"><span>2</span></div>
+        <span class="step-label">Provider</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step" data-step="3">
+        <div class="step-circle"><span>3</span></div>
+        <span class="step-label">Date & Time</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step" data-step="4">
+        <div class="step-circle"><span>4</span></div>
+        <span class="step-label">Details</span>
+      </div>
+    </div>
+
+    <!-- Step 1: Service Selection -->
+    <div class="booking-step" id="step-1">
+      <h3 class="step-title">Choose a Service</h3>
+      <div class="services-grid" id="servicesGrid">
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+      </div>
+      <div class="step-footer">
+        <div></div>
+        <button class="btn btn-primary" id="step1Next" disabled>Continue →</button>
+      </div>
+    </div>
+
+    <!-- Step 2: Provider Selection -->
+    <div class="booking-step hidden" id="step-2">
+      <h3 class="step-title">Choose Your Provider</h3>
+      <div class="providers-grid" id="providersGrid"></div>
+      <div class="step-footer">
+        <button class="btn btn-ghost" id="step2Back">← Back</button>
+        <button class="btn btn-primary" id="step2Next" disabled>Continue →</button>
+      </div>
+    </div>
+
+    <!-- Step 3: Date & Time -->
+    <div class="booking-step hidden" id="step-3">
+      <h3 class="step-title">Pick a Date & Time</h3>
+      <div class="datetime-layout">
+        <!-- Calendar -->
+        <div class="calendar-wrap">
+          <div class="calendar-header">
+            <button class="cal-nav" id="calPrev">‹</button>
+            <span class="cal-month-year" id="calMonthYear"></span>
+            <button class="cal-nav" id="calNext">›</button>
+          </div>
+          <div class="calendar-weekdays">
+            <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+          </div>
+          <div class="calendar-days" id="calendarDays"></div>
+        </div>
+        <!-- Time Slots -->
+        <div class="slots-wrap">
+          <p class="slots-label" id="slotsLabel">Select a date to see available times</p>
+          <div class="slots-grid" id="slotsGrid"></div>
+        </div>
+      </div>
+      <div class="step-footer">
+        <button class="btn btn-ghost" id="step3Back">← Back</button>
+        <button class="btn btn-primary" id="step3Next" disabled>Continue →</button>
+      </div>
+    </div>
+
+    <!-- Step 4: Client Details -->
+    <div class="booking-step hidden" id="step-4">
+      <h3 class="step-title">Your Details</h3>
+      <div class="form-layout">
+        <div class="booking-summary-card" id="bookingSummaryCard"></div>
+        <div class="form-fields">
+          <div class="field-group">
+            <label class="field-label" for="clientName">Full Name *</label>
+            <input class="field-input" type="text" id="clientName" placeholder="Jane Doe" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="clientEmail">Email Address *</label>
+            <input class="field-input" type="email" id="clientEmail" placeholder="jane@example.com" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="clientPhone">Phone Number</label>
+            <input class="field-input" type="tel" id="clientPhone" placeholder="+1 (555) 000-0000" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="clientNotes">Notes (optional)</label>
+            <textarea class="field-input field-textarea" id="clientNotes" placeholder="Any special requests or information..."></textarea>
+          </div>
+          <div class="step-footer" style="padding:0">
+            <button class="btn btn-ghost" id="step4Back">← Back</button>
+            <button class="btn btn-primary" id="submitBtn">Confirm Booking ✦</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MANAGE VIEW ────────────────────────────────────────────────────── -->
+  <div class="view hidden" id="view-manage">
+    <div class="view-header">
+      <h2 class="view-title">My Appointments</h2>
+      <p class="view-sub">Look up your bookings using your email or confirmation code.</p>
+    </div>
+    <div class="lookup-card">
+      <div class="lookup-tabs">
+        <button class="lookup-tab active" data-tab="email">By Email</button>
+        <button class="lookup-tab" data-tab="code">By Code</button>
+      </div>
+      <div class="lookup-panel active" id="panel-email">
+        <div class="field-group">
+          <label class="field-label" for="lookupEmail">Email Address</label>
+          <input class="field-input" type="email" id="lookupEmail" placeholder="jane@example.com" />
+        </div>
+        <button class="btn btn-primary" id="lookupByEmail">Find Appointments →</button>
+      </div>
+      <div class="lookup-panel hidden" id="panel-code">
+        <div class="field-group">
+          <label class="field-label" for="lookupCode">Confirmation Code</label>
+          <input class="field-input" type="text" id="lookupCode" placeholder="APT-XXXXXX" style="text-transform:uppercase" />
+        </div>
+        <button class="btn btn-primary" id="lookupByCode">Find Appointment →</button>
+      </div>
+    </div>
+    <div class="appointments-list" id="appointmentsList"></div>
+  </div>
+
+</main>
+
+<!-- ══ Success Modal ════════════════════════════════════════════════════════ -->
+<div class="modal-overlay hidden" id="successModal">
+  <div class="modal">
+    <div class="modal-icon">✦</div>
+    <h2 class="modal-title">Booking Confirmed!</h2>
+    <p class="modal-sub">Your appointment has been successfully scheduled.</p>
+    <div class="modal-code-wrap">
+      <span class="modal-code-label">Confirmation Code</span>
+      <span class="modal-code" id="modalCode">APT-XXXXXX</span>
+    </div>
+    <div class="modal-details" id="modalDetails"></div>
+    <button class="btn btn-primary" id="modalClose" style="width:100%;margin-top:1.5rem">Done</button>
+  </div>
+</div>
+
+<!-- ══ Toast ════════════════════════════════════════════════════════════════ -->
+<div class="toast hidden" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

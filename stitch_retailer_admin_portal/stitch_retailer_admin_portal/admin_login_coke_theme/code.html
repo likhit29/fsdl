@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Login | ArchitectCurator</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-variant": "#f1f1f1",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed": "#310001",
+                    "tertiary-fixed-dim": "#e2e2e2",
+                    "background": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed-variant": "#a30006",
+                    "surface-tint": "#F40009",
+                    "on-tertiary-fixed-variant": "#454545",
+                    "on-primary-container": "#ffffff",
+                    "tertiary-fixed": "#f5f5f5",
+                    "on-error": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "surface-container-low": "#fafafa",
+                    "secondary": "#231f20",
+                    "surface-bright": "#ffffff",
+                    "secondary-container": "#333333",
+                    "surface-container": "#f2f2f2",
+                    "inverse-surface": "#2d3133",
+                    "surface-container-high": "#ebebeb",
+                    "on-primary-fixed": "#4d0002",
+                    "on-secondary-fixed-variant": "#4a4a4a",
+                    "on-secondary-container": "#ffffff",
+                    "primary": "#F40009",
+                    "inverse-on-surface": "#f5f5f5",
+                    "tertiary-container": "#eeeeee",
+                    "on-tertiary-fixed": "#1a1a1a",
+                    "on-tertiary-container": "#333333",
+                    "on-background": "#1a1a1a",
+                    "inverse-primary": "#ffb4ab",
+                    "secondary-fixed-dim": "#4a4a4a",
+                    "primary-container": "#F40009",
+                    "outline-variant": "#d1d1d1",
+                    "on-surface": "#1a1a1a",
+                    "tertiary": "#757575",
+                    "outline": "#8e8e8e",
+                    "surface-dim": "#dedede",
+                    "error": "#ba1a1a",
+                    "primary-fixed": "#ffdad6",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed": "#e0e0e0",
+                    "surface": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "surface-container-highest": "#e1e1e1",
+                    "on-error-container": "#93000a",
+                    "primary-fixed-dim": "#ffb4ab",
+                    "on-surface-variant": "#44474e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.5rem",
+                    "lg": "0.5rem",
+                    "xl": "0.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Manrope"],
+                    "label": ["Manrope"]
+            }
+          },
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .geometric-bg {
+            background-color: #ffffff;
+            background-image: radial-gradient(#F40009 0.4px, transparent 0.4px);
+            background-size: 20px 20px;
+            background-opacity: 0.05;
+        }
+        .admin-gradient {
+            background: linear-gradient(135deg, #F40009 0%, #a30006 100%);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-background min-h-screen flex flex-col">
+<!-- TopNavBar (Shared Component) -->
+<nav class="w-full top-0 bg-transparent">
+<div class="max-w-7xl mx-auto px-12 py-6 flex justify-between items-center">
+<div class="flex items-center gap-12">
+<span class="text-xl font-bold text-primary tracking-tight font-headline">ArchitectCurator</span>
+<div class="hidden md:flex gap-8">
+<a class="font-headline text-sm font-semibold tracking-wide text-on-surface-variant hover:text-primary transition-all duration-250" href="#">About</a>
+<a class="font-headline text-sm font-semibold tracking-wide text-on-surface-variant hover:text-primary transition-all duration-250" href="#">Features</a>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<a class="font-headline text-sm font-semibold tracking-wide text-on-surface-variant hover:text-primary transition-all duration-250" href="#">Retailer Login</a>
+<a class="font-headline text-sm font-bold tracking-wide text-primary border-b-2 border-primary" href="#">Admin Login</a>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex items-center justify-center geometric-bg px-6 py-12 relative overflow-hidden">
+<!-- Subtle overlay to tone down the grid pattern -->
+<div class="absolute inset-0 bg-white/40 pointer-events-none"></div>
+<div class="w-full max-w-md relative z-10">
+<!-- Admin Header -->
+<div class="text-center mb-10">
+<div class="inline-flex items-center justify-center w-20 h-20 rounded-2xl admin-gradient mb-6 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-surface text-4xl" data-icon="admin_panel_settings">admin_panel_settings</span>
+</div>
+<h1 class="font-headline text-3xl font-extrabold text-on-background tracking-tight mb-2 uppercase">Admin Console</h1>
+<p class="font-label text-sm uppercase tracking-widest text-primary font-bold">System Management Authority</p>
+</div>
+<!-- Login Card -->
+<div class="bg-surface-container-lowest rounded-lg p-10 shadow-[0_32px_64px_-12px_rgba(244,0,9,0.12)] border border-outline-variant/30">
+<form class="space-y-6">
+<!-- Admin ID Input -->
+<div class="space-y-2">
+<label class="block font-label text-xs font-extrabold uppercase tracking-widest text-on-surface" for="admin-id">Admin ID / Email</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="badge">badge</span>
+</div>
+<input class="block w-full pl-11 pr-4 py-4 bg-surface-container border-2 border-transparent focus:border-primary focus:ring-0 rounded-lg text-on-surface placeholder:text-outline font-medium transition-all duration-250" id="admin-id" name="admin-id" placeholder="Enter credentials" type="text"/>
+</div>
+</div>
+<!-- Password Input -->
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<label class="block font-label text-xs font-extrabold uppercase tracking-widest text-on-surface" for="password">Security Password</label>
+<a class="text-xs text-primary font-bold hover:underline" href="#">Reset?</a>
+</div>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="lock_open">lock_open</span>
+</div>
+<input class="block w-full pl-11 pr-4 py-4 bg-surface-container border-2 border-transparent focus:border-primary focus:ring-0 rounded-lg text-on-surface placeholder:text-outline font-medium transition-all duration-250" id="password" name="password" placeholder="••••••••••••" type="password"/>
+</div>
+</div>
+<!-- 2FA Checkbox -->
+<div class="flex items-center space-x-3 py-2">
+<input class="h-5 w-5 rounded-md border-outline-variant text-primary focus:ring-primary" id="trust-device" name="trust-device" type="checkbox"/>
+<label class="text-sm font-semibold text-on-surface-variant" for="trust-device">Trust this secure workstation</label>
+</div>
+<!-- Primary Action -->
+<button class="w-full py-4 px-6 admin-gradient text-surface font-headline font-extrabold rounded-lg shadow-xl shadow-primary/25 hover:shadow-primary/40 active:scale-[0.98] transition-all duration-250 flex items-center justify-center gap-2 uppercase tracking-widest" type="submit">
+                        Authorize Access
+                        <span class="material-symbols-outlined text-xl" data-icon="chevron_right">chevron_right</span>
+</button>
+</form>
+<!-- Security Note -->
+<div class="mt-8 pt-6 border-t border-surface-variant flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="security">security</span>
+<p class="text-xs text-on-surface-variant font-medium leading-relaxed">
+                        Secure session authorization required. All administrative actions are recorded within the legacy audit logs.
+                    </p>
+</div>
+</div>
+<!-- Back to Retailer link -->
+<div class="text-center mt-8">
+<a class="inline-flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined text-sm group-hover:-translate-x-1 transition-transform" data-icon="arrow_back">arrow_back</span>
+<span class="font-headline text-xs font-extrabold uppercase tracking-widest">Retailer Portal</span>
+</a>
+</div>
+</div>
+<!-- Decorative Background Circles (Brand Red Theme) -->
+<div class="fixed top-[-10%] right-[-10%] w-[600px] h-[600px] rounded-full bg-primary/5 blur-[120px] -z-10 pointer-events-none"></div>
+<div class="fixed bottom-[-5%] left-[-5%] w-[400px] h-[400px] rounded-full bg-primary/10 blur-[100px] -z-10 pointer-events-none"></div>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="w-full border-t border-surface-variant bg-surface py-10">
+<div class="max-w-7xl mx-auto px-12 flex flex-col md:flex-row justify-between items-center gap-6">
+<span class="font-headline text-xs font-bold uppercase tracking-widest text-outline">© 2024 ArchitectCurator. Admin Unit.</span>
+<div class="flex gap-10">
+<a class="font-headline text-xs font-bold uppercase tracking-widest text-outline hover:text-primary transition-colors" href="#">Privacy</a>
+<a class="font-headline text-xs font-bold uppercase tracking-widest text-outline hover:text-primary transition-colors" href="#">Legal</a>
+<a class="font-headline text-xs font-bold uppercase tracking-widest text-outline hover:text-primary transition-colors" href="#">Support</a>
+</div>
+</div>
+</footer>
+</body></html>
